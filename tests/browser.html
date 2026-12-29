@@ -24,7 +24,7 @@ async function run() {
   const win=iframe.contentWindow, doc=win.document;
   const q=selector=>doc.querySelector(selector);
   const items=selector=>[...doc.querySelectorAll(selector)];
-  check('Catalog contains eight components',items('#cards > article').length===8);
+  check('Catalog contains 30 components',items('#cards > article').length===30);
   check('Two template previews',items('#layouts iframe').length===2);
   for(const width of [320,390,768,1024,1440]) {
     iframe.width=width;
@@ -46,16 +46,16 @@ async function run() {
   toggle.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
   check('Escape closes the menu',toggle.getAttribute('aria-expanded')==='false' && !q('[data-v-links]').offsetWidth);
   items('.filters button')[2].click();
-  check('Motion filter',items('#cards > article:not([hidden])').length===2);
+  check('Motion filter',items('#cards > article:not([hidden])').length===5);
   q('input[type=search]').value='xyz';
   q('input[type=search]').dispatchEvent(new win.Event('input'));
   check('Empty state',!q('.empty').hidden);
   q('#reset').click();
-  check('Reset restores catalog',items('#cards > article:not([hidden])').length===8);
+  check('Reset restores catalog',items('#cards > article:not([hidden])').length===30);
   q('.code').click();
-  check('Dialog shows snippet',q('dialog').open && q('pre').textContent.includes('v-btn'));
+  check('Dialog shows snippet',q('#catalog-dialog').open && q('pre').textContent.includes('v-btn'));
   q('.close').click();
-  check('Dialog closes',!q('dialog').open);
+  check('Dialog closes',!q('#catalog-dialog').open);
   q('form').requestSubmit();
   check('Invalid contact form stays empty',!q('output').textContent);
   q('form input').value='example@example.com';
@@ -64,6 +64,100 @@ async function run() {
   check('Valid contact shows local confirmation',q('output').textContent.includes('Nothing was sent'));
   for(const frame of items('#layouts iframe')) {
     check('Embedded styles in '+frame.title,frame.srcdoc.includes('MIT License') && !frame.srcdoc.includes('../lib/'));
+  }
+  const fire = (selector, value) => {
+    const input=q(selector);
+    input.value=value;
+    input.dispatchEvent(new win.Event('input',{bubbles:true}));
+  };
+  const out=key=>q('#ui-'+key+' output').textContent;
+  check('Unique permalinks',new Set(items('#cards > article').map(el=>el.id)).size===30);
+  for (const [category, expected] of [['Elements',6],['Blocks',7],['Forms',7],['Commerce',5]]) {
+    const filter=items('.filters button').find(el=>el.textContent===category);
+    filter.click();
+    check(category+' category',items('#cards > article:not([hidden])').length===expected);
+  }
+  items('.filters button')[0].click();
+  fire('#ui-compare input',67);
+  check('Comparison position',q('.v-compare').style.getPropertyValue('--v-split')==='67%');
+  q('[data-prev]').click();
+  check('Previous wraps to last review',out('slides')==='3 / 3');
+  q('[data-next]').click();
+  check('Next wraps to first review',out('slides')==='1 / 3');
+  q('#ui-dialog .v-btn').click();
+  check('Details dialog opens independently',q('#ui-dialog dialog').open && !q('#catalog-dialog').open);
+  q('[data-close]').click();
+  check('Details close',!q('#ui-dialog dialog').open);
+  q('#ui-toast .v-btn').click();
+  check('Toast status',out('toast').includes('Thanks'));
+  q('#ui-checklist input').click();
+  check('Checklist updates',q('progress').value===0 && out('checklist')==='0 of 3 complete');
+  fire('#ui-range input',3300);
+  check('Budget updates with unit',out('range')==='3300 zł');
+  fire('#ui-counter textarea','Test');
+  check('Counter reflects input',out('counter')==='4 / 240');
+  const pref=q('.v-switch input');
+  pref.click();
+  check('Preference toggles',!pref.checked);
+  const visibility=q('#ui-password .v-icon');
+  visibility.click();
+  check('Reveal password',q('#ui-password input').type==='text');
+  visibility.click();
+  check('Conceal password',q('#ui-password input').type==='password');
+  fire('#ui-filter input','WEB');
+  check('Local filter ignores case',items('#ui-filter li:not([hidden])').length===2);
+  fire('#ui-filter input','xyz');
+  check('Local filter empty state',out('filter')==='No matches');
+  const increase=q('[data-plus]');
+  check('Quantity starts at minimum',q('[data-minus]').disabled);
+  for(let i=0;i<15;i++) increase.click();
+  check('Quantity stops at maximum',increase.disabled && q('#ui-quantity input').value==='12');
+  q('[data-minus]').click();
+  check('Quantity decrements once',q('#ui-quantity input').value==='11');
+  const extras=items('#ui-estimate input');
+  extras.forEach(el=>el.click());
+  check('Estimate with both extras',out('estimate')==='1149 zł');
+  extras[0].click();
+  check('Estimate removes one extra',out('estimate')==='949 zł');
+  fire('#ui-variants select','Pine');
+  check('Product finish and price',out('variants')==='65 zł' && q('[data-v-widget=variants]').style.getPropertyValue('--v-product')==='#466850');
+  q('.v-rating input[value="4"]').click();
+  check('Rating selects one value',q('.v-rating :checked').value==='4');
+  check('Coupon remains selectable',q('#ui-coupon input').readOnly && q('#ui-coupon input').value==='HELLO10');
+  check('Breadcrumb identifies the page',q('.v-crumbs [aria-current=page]').textContent==='Mugs');
+  check('One active order step',items('.v-timeline [aria-current=step]').length===1);
+  check('File stays local',out('file')==='No file selected' && !q('.v-file input').form);
+  check('Counter has a numeric target',Number(q('#ui-number output').dataset.target)===128);
+  const flip=q('[data-v-widget=flip]');
+  flip.click();
+  check('Flip shows the back',flip.getAttribute('aria-pressed')==='true' && q('[data-back]').getAttribute('aria-hidden')==='false');
+  q('[data-banner] button').click();
+  check('Dismiss announcement',q('[data-banner]').hidden);
+  q('[data-restore]').click();
+  check('Restore announcement',!q('[data-banner]').hidden);
+  const slots=items('.v-slots input');
+  slots[1].click();
+  check('Unavailable time blocked',slots[2].checked);
+  slots[0].click();
+  check('Choose another time',slots[0].checked && !slots[2].checked);
+  items('#palette button')[2].click();
+  check('Accent and filter work independently',items('#cards > article:not([hidden])').length===30 &&
+    q('#palette [aria-pressed=true]').title==='Pine' && q('.filters button').getAttribute('aria-pressed')==='true');
+  q('#ui-slots .code').click();
+  check('Copy snippet includes accent',q('pre').textContent.includes('#166248'));
+  q('.close').click();
+  let exported;
+  // Capture the downloadable Blob in this isolated test iframe without writing a file.
+  win.URL.createObjectURL = blob => {exported=blob;return 'blob:test';};
+  win.HTMLAnchorElement.prototype.click = () => {};
+  for (const card of items('#cards > article')) {
+    exported=null;
+    card.querySelector('.code').click();
+    q('#tools .outline').click();
+    q('.close').click();
+    const html=await exported.text();
+    check('Export '+card.id,html.includes('MIT License') && html.includes('#166248') &&
+      html.includes('window.Velora') && html.includes(card.querySelector('h3').textContent) && html.endsWith('</html>'));
   }
   iframe.remove();
   summary.textContent=(total-failed)+' / '+total+' passed';

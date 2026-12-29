@@ -41,9 +41,9 @@ sup {vertical-align:top; display:inline-block; margin:6px 0 0 3px; color:#66675f
 kbd {border:1px solid var(--rule); padding:1px 5px; border-radius:4px}
 .filters {margin:24px 0}
 .filters>div {gap:7px}
-.filters button {font-size:14px; padding:7px 17px; border-radius:32px; border:1px solid #dbdbd5}
-.filters button:hover {background:#edede9; text-decoration:none}
-.filters [aria-pressed=true],.filters [aria-pressed=true]:hover {background:#1b1b19; border-color:#1b1b19; color:white}
+.filters>div:first-child button {font-size:14px; padding:7px 17px; border-radius:32px; border:1px solid #dbdbd5}
+.filters>div:first-child button:hover {background:#edede9; text-decoration:none}
+.filters>div:first-child [aria-pressed=true],.filters>div:first-child [aria-pressed=true]:hover {background:#1b1b19; border-color:#1b1b19; color:white}
 .grey {color:#70716b}
 .gallery {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px 20px}
 .preview {border-radius:18px; display:flex; align-items:center; justify-content:center; min-height:255px; height:100%; padding:28px; position:relative; overflow:hidden}
@@ -73,15 +73,15 @@ iframe {width:200%; height:200%; border:none; transform-origin:top left; transfo
 .frame button {position:absolute; inset:0; width:100%; height:100%}
 .frame:focus-within {outline:3px solid blue}
 .empty {padding:55px 0; text-align:center}
-.empty button,dialog a:not(.v-btn) {text-decoration:underline}
+.empty button,#catalog-dialog a:not(.v-btn) {text-decoration:underline}
 footer.row {font-size:14px; color:#62645e; padding:28px 0 40px; gap:15px; flex-wrap:wrap}
-dialog {width:min(710px,94%); max-height:88dvh; padding:28px; border:1px solid #ddd; border-radius:22px; background:var(--paper); color:inherit}
-dialog::backdrop {background:#17171775; backdrop-filter:blur(4px)}
-dialog h2 {font-size:30px}
-dialog p {margin:17px 0; line-height:1.6}
-dialog pre {white-space:pre-wrap; overflow-wrap:anywhere; max-height:44vh; overflow:auto; background:#202121; color:#f8f6ea; padding:20px; border-radius:13px; font:14px/1.6 Consolas,monospace}
-dialog .actions {margin-top:20px}
-dialog:has(.live) {width:min(1120px,96%)}
+#catalog-dialog {width:min(710px,94%); max-height:88dvh; padding:28px; border:1px solid #ddd; border-radius:22px; background:var(--paper); color:inherit}
+#catalog-dialog::backdrop {background:#17171775; backdrop-filter:blur(4px)}
+#catalog-dialog h2 {font-size:30px}
+#catalog-dialog p {margin:17px 0; line-height:1.6}
+#catalog-dialog pre {white-space:pre-wrap; overflow-wrap:anywhere; max-height:44vh; overflow:auto; background:#202121; color:#f8f6ea; padding:20px; border-radius:13px; font:14px/1.6 Consolas,monospace}
+#catalog-dialog .actions {margin-top:20px}
+#catalog-dialog:has(.live) {width:min(1120px,96%)}
 .live {width:100%; height:58dvh; transform:none; pointer-events:auto; margin-top:15px; border:1px solid var(--rule); border-radius:9px}
 #notice:not(:empty) {position:fixed; z-index:5; left:50%; bottom:22px; transform:translateX(-50%); background:#151613; color:white; padding:12px 18px; border-radius:30px; text-align:center; min-width:240px}
 @media(max-width:1000px){
@@ -96,10 +96,42 @@ dialog:has(.live) {width:min(1120px,96%)}
   h1 {font-size:clamp(64px,17vw,95px); margin:14px 0}
   .art {height:clamp(235px,64vw,340px)} .controls {bottom:15px;right:0}
   .intro .actions {margin-top:22px} .heading {align-items:stretch; flex-direction:column; gap:17px}
-  .search input {flex:1;min-width:0} .filters {margin:16px 0 20px} .filters button {font-size:13px; padding:7px 12px}
+  .search input {flex:1;min-width:0} .filters {margin:16px 0 20px} .filters>div:first-child button {font-size:13px; padding:7px 12px}
   #count,kbd {display:none} main>section+section {padding:26px 0 40px}
-  .gallery,.gallery:not(.duo) {grid-template-columns:1fr} dialog {padding:19px}
+  .gallery,.gallery:not(.duo) {grid-template-columns:1fr} #catalog-dialog {padding:19px}
   .preview {min-height:235px; padding:20px} .frame {aspect-ratio:1.25}
 }
-@media(max-width:390px){.intro :is(.v-btn,.outline){padding:10px 12px; gap:6px; font-size:13px} .filters button {padding:7px 9px}}
+@media(max-width:390px){.intro :is(.v-btn,.outline){padding:10px 12px; gap:6px; font-size:13px} .filters>div:first-child button {padding:7px 9px}}
 @media(prefers-reduced-motion:reduce){:root {scroll-behavior:auto}}
+
+.filters,.filters>div:first-child {flex-wrap:wrap;gap:7px}
+.filters {row-gap:14px}
+.filters .tuning {gap:18px}
+#palette {display:flex;gap:6px;align-items:center}
+.swatch {height:29px;width:29px;background:var(--swatch);border:3px solid var(--paper);border-radius:100%}
+.swatch[aria-pressed=true] {outline:1.5px solid var(--swatch)}
+.swatch:focus-visible {outline:3px solid #2966fd;outline-offset:3px}
+#cards article {scroll-margin-top:24px}
+#cards article:target>.preview {outline:2px solid #191919;outline-offset:3px}
+.preview:has(.v-box),.preview:has(.v-compare) {padding:22px}
+.preview .v-box:not(dialog) {max-width:290px}
+.preview .v-rating {max-width:255px}
+.preview .v-compare {max-width:340px}
+.compare {background:#302337}
+.slides,.file,.estimate {background:#e8dfd1}
+.dialog,.timeline,.rating {background:#ceddf6}
+.toast,.slots,.coupon {background:#dbd0ff}
+.checklist,.filter,.variants {background:#c9e6d9}
+.range,.quantity,.number {background:#f8e6ab}
+.counter,.flip,.crumbs {background:#efc5b9}
+.switch,.password,.banner {background:#e2e4de}
+@media(max-width:980px) {
+  .filters {align-items:start;flex-direction:column}
+  .filters .tuning {width:100%;justify-content:space-between}
+  #count {display:block}
+}
+@media(max-width:520px) {
+  .filters>div:first-child {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .filters>div:first-child button {padding:8px 0}
+  .preview:has(.v-box),.preview:has(.v-compare) {padding:16px}
+}

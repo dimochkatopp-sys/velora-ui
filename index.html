@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Velora UI — Interactive components for the web</title>
 <meta name="description" content="Explore and download motion effects, interface components and business templates for plain HTML.">
-<style>/*! Velora UI 0.1.0 | MIT | Copyright 2026 VELORA UI contributors */
+<style>/*! Velora UI 0.2.0 | MIT | Copyright 2026 VELORA UI contributors */
 :where(.v-btn,.v-pass,.v-faq,.v-form,.v-price,[data-v-tabs],[data-v-menu],.v-reveal) {
   font: 500 15px/1.45 system-ui,sans-serif;
   color:var(--v-ink,#191919);
@@ -78,6 +78,124 @@
 @media (prefers-reduced-motion: reduce) {
   .v-btn,.v-btn span,[data-v-tilt],[data-v-reveal] {transition:none!important; transform:none!important; opacity:1!important; translate:none!important}
 }
+
+/* Widgets introduced in 0.2 */
+.v-box, .v-compare, [data-v-widget] {
+  box-sizing:border-box; font:500 15px/1.45 system-ui,sans-serif;
+  color:var(--v-ink,#191919); accent-color:var(--v-accent,#191919);
+}
+:is(.v-box,[data-v-widget]) *, .v-box *::before {box-sizing:border-box}
+:is(.v-box,[data-v-widget]) [hidden] {display:none!important}
+:is(.v-box,[data-v-widget]) :focus-visible {outline:3px solid #2966fd; outline-offset:3px}
+.v-box {
+  width:min(100%,320px); min-width:0; margin:0; padding:20px; border:0;
+  background:var(--v-surface,white); border-radius:var(--v-radius,18px);
+  box-shadow:0 6px 20px #0000000a;
+}
+.v-box strong {font-size:17px; letter-spacing:-.03em}
+.v-box legend {float:left; font-weight:650; margin-bottom:12px; padding:0}
+.v-box legend+div {clear:both}
+.v-line {display:flex; align-items:center; justify-content:space-between; gap:9px}
+.v-icon {
+  border:none; font:inherit; font-weight:600; color:inherit; background:#86868b20;
+  cursor:pointer; padding:8px 13px; border-radius:30px; min-height:40px; min-width:40px;
+}
+.v-icon:hover:enabled {background:#86868b35}
+.v-icon:disabled {opacity:.4; cursor:default}
+.v-box label {display:block; cursor:pointer}
+.v-box :is(textarea,select,input[type="search"],input[type="password"],input[type="text"],input[type="number"]) {
+  width:100%; min-width:0; font:inherit; color:#191919; background:white;
+  border:1px solid #aaa; border-radius:9px; padding:10px; display:block;
+}
+.v-box :is(textarea,select) {margin-top:10px; resize:vertical}
+.v-box :is([type=checkbox],[type=radio]) {width:17px; height:17px; margin:0 5px 0 0; vertical-align:middle; cursor:pointer}
+.v-box [type=range],.v-box progress {width:100%; display:block; margin:14px 0}
+.v-box output {font-size:13px; display:block; margin-top:10px; overflow-wrap:anywhere}
+.v-line output {margin:0}
+.v-compare {width:min(100%,360px); position:relative; isolation:isolate; overflow:hidden; aspect-ratio:1.55; border-radius:var(--v-radius,18px)}
+.v-scene {
+  position:absolute; inset:0;
+  background:radial-gradient(circle at 68% 32%,#fff5a8 0 10%,transparent 10.4%),linear-gradient(170deg,#ff8343,#ffd992 62%,#ca6343);
+}
+.v-scene::before,.v-scene::after {content:"";position:absolute;inset:0;background:#b44535;clip-path:polygon(0 56%,17% 30%,47% 60%,62% 48%,73% 61%,100% 30%,100% 100%,0 100%)}
+.v-scene::after {background:#492635;clip-path:polygon(0 86%,32% 57%,64% 79%,84% 61%,100% 69%,100% 100%,0 100%)}
+.v-before {filter:grayscale(1);clip-path:inset(0 calc(100% - var(--v-split,44%)) 0 0)}
+.v-compare span {position:absolute;bottom:10px;left:12px;color:white;font-size:12px;text-shadow:0 1px 5px black}
+.v-compare span+span {left:auto;right:12px}
+.v-compare input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.v-compare:focus-within {outline:3px solid #2966fd;outline-offset:3px}
+.v-compare::before,.v-compare::after {pointer-events:none; position:absolute; z-index:1; background:white; left:var(--v-split,44%); content:""; top:0; height:100%; width:2px; transform:translateX(-50%)}
+.v-compare::after {content:"↔"; display:grid;place-items:center; color:#191919; width:34px;height:34px; top:50%; transform:translate(-50%,-50%);border-radius:100%}
+[data-v-widget=slides] blockquote {margin:0 0 20px; font-size:18px; line-height:1.3;letter-spacing:-.035em}
+[data-v-widget=slides] cite {display:block; font:13px system-ui; margin-top:14px; letter-spacing:0}
+dialog.v-box {margin:auto; width:min(90vw,340px); color:var(--v-ink,#191919); padding:25px}
+dialog.v-box::backdrop {background:#10101080}
+dialog.v-box p {margin:14px 0}
+[data-v-widget=toast] {position:relative}
+[data-v-widget=toast] output:not(:empty) {position:absolute;top:calc(100% + 12px);left:50%;translate:-50%;width:max-content;max-width:210px;text-align:center;background:#fff;color:#161616;padding:10px 14px;border-radius:12px;font-size:13px;box-shadow:0 6px 16px #2222}
+:is([data-v-widget=estimate],[data-v-widget=checklist]) label {margin:12px 0;font-size:14px}
+:is([data-v-widget=estimate],[data-v-widget=variants]) output {font-size:18px; font-weight:700}
+[data-v-widget=estimate] .v-line {border-top:1px solid #8885;padding-top:12px}
+[data-v-widget=range] output {font-size:32px; font-weight:650; letter-spacing:-.05em}
+[data-v-widget=counter] output {text-align:right}
+.v-switch input[type=checkbox] {appearance:none; width:48px; height:28px; border-radius:22px; background:#bbb; margin:0; position:relative}
+.v-switch input::before {content:""; background:white; width:22px;height:22px;position:absolute;left:3px;top:3px; border-radius:100%;transition:translate .18s}
+.v-switch input:checked {background:var(--v-accent,#191919)}
+.v-switch input:checked::before {translate:20px}
+[data-v-widget=password] {position:relative}
+[data-v-widget=password] input:is([type=password],[type=text]) {margin-top:8px; padding-right:75px}
+[data-v-widget=password] button {position:absolute; right:24px;bottom:24px; font-size:13px;min-height:36px}
+[data-v-widget=filter] ul {padding:0;list-style:none;margin:12px 0 0}
+[data-v-widget=filter] li {padding:7px 0; border-top:1px solid #8883}
+[data-v-widget=quantity] {width:min(100%,210px);padding:10px;border-radius:60px}
+[data-v-widget=quantity] input[type=number] {appearance:textfield; border:0; text-align:center; font-size:20px; font-weight:600}
+[data-v-widget=quantity] input::-webkit-inner-spin-button {appearance:none}
+.v-mug {height:76px;width:86px;margin:6px auto 23px;position:relative;isolation:isolate; background:linear-gradient(90deg,#0002,#fff4 24%,transparent 72%,#0002),var(--v-product,#e17348);border-radius:6px 6px 25px 25px;box-shadow:0 12px 10px -8px #0005}
+.v-mug::before {content:"";position:absolute;z-index:-1;left:97%;top:9px;width:30px;height:47px;border:9px solid var(--v-product,#e17348);border-left:none;border-radius:0 50px 50px 0}
+.v-mug::after {content:"";position:absolute;inset:-4px 0 auto;height:9px;background:#0004;border-radius:100%;border:2px solid var(--v-product,#e17348)}
+.v-rating .v-line {gap:0}
+.v-rating label,.v-slots label,.v-file {position:relative}
+.v-rating input[type=radio],.v-slots input[type=radio],.v-file input[type=file] {position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.v-rating span {display:block; font-size:30px; color:#ccc}
+.v-rating label:has(:checked) span,.v-rating label:has(~label :checked) span {color:var(--v-accent,#b05d00)}
+:is(.v-rating,.v-slots) input:focus-visible+span,.v-file:focus-within {outline:3px solid #2966fd; outline-offset:2px}
+[data-v-widget=coupon] .v-line {margin-top:12px}
+[data-v-widget=coupon] input {font:bold 16px monospace;letter-spacing:1px;width:100%;min-width:0;background:transparent;color:inherit;border:0}
+[data-v-widget=coupon] .v-btn {padding:10px 18px}
+.v-crumbs ol {display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none;font-size:14px}
+.v-crumbs a {color:inherit;text-decoration:underline;text-underline-offset:3px}
+.v-crumbs li+li::before {content:"/";opacity:.55;margin-right:7px}
+.v-timeline {list-style:none}
+.v-timeline li {position:relative;padding-left:28px}
+.v-timeline li+li {margin-top:19px}
+.v-timeline li::before {content:"";position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;background:var(--v-accent,#191919)}
+.v-timeline li:not(:last-child)::after {content:"";position:absolute;left:5px;top:17px;width:2px;height:calc(100% + 7px);background:#8885}
+.v-timeline [aria-current] {font-weight:750}
+.v-timeline [aria-current]::before {outline:2px solid; outline-offset:2px}
+.v-timeline [aria-current]~li::before {background:#aaa}
+.v-file {text-align:center;cursor:pointer;outline:1px dashed #888;outline-offset:-6px;padding:30px}
+.v-file b {font-size:30px;display:block}
+[data-v-widget=number] {text-align:center}
+[data-v-widget=number] output {font:bold 65px/1 Arial;letter-spacing:-.07em;margin:0}
+[data-v-widget=number] button {display:block;margin:14px auto 0;font-size:13px}
+[data-v-widget=flip] {width:min(100%,270px);height:155px;border:none;padding:0;background:none;cursor:pointer;position:relative;perspective:700px}
+[data-v-widget=flip] span {position:absolute;inset:0;display:grid;place-content:center;backface-visibility:hidden;transition:transform .48s;border-radius:var(--v-radius,18px);font-size:25px;font-weight:650;letter-spacing:-.04em;color:white;background:linear-gradient(135deg,#444b9a,#231745)}
+[data-v-widget=flip] small {font:14px system-ui;letter-spacing:0;margin-top:8px}
+[data-v-widget=flip] [data-back] {transform:rotateY(-180deg);background:#222}
+[data-v-widget=flip][aria-pressed=true] [data-front] {transform:rotateY(180deg)}
+[data-v-widget=flip][aria-pressed=true] [data-back] {transform:rotateY(0deg)}
+.v-slots>div {display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.v-slots span {display:block;text-align:center;border:1px solid #8887;border-radius:9px;padding:10px 0;font-size:14px}
+.v-slots input:checked+span {background:var(--v-accent,#191919);color:var(--v-on-accent,white)}
+.v-slots input:disabled {cursor:not-allowed}
+.v-slots input:disabled+span {opacity:.5;text-decoration:line-through}
+@media (prefers-reduced-motion:reduce) {
+  [data-v-widget=flip] span,.v-switch input::before {transition:none}
+}
+@media (forced-colors:active) {
+  .v-switch input[type=checkbox],.v-rating input[type=radio],.v-slots input[type=radio] {appearance:auto;position:static;opacity:1;width:auto;height:auto}
+  .v-switch input::before,.v-rating span {display:none}
+}
 </style>
 <style>* {box-sizing:border-box}
 :root {--paper:#faf9f6; --rule:#deddd8; --hot:#f04821; --ink:#191a18; scroll-behavior:smooth}
@@ -122,9 +240,9 @@ sup {vertical-align:top; display:inline-block; margin:6px 0 0 3px; color:#66675f
 kbd {border:1px solid var(--rule); padding:1px 5px; border-radius:4px}
 .filters {margin:24px 0}
 .filters>div {gap:7px}
-.filters button {font-size:14px; padding:7px 17px; border-radius:32px; border:1px solid #dbdbd5}
-.filters button:hover {background:#edede9; text-decoration:none}
-.filters [aria-pressed=true],.filters [aria-pressed=true]:hover {background:#1b1b19; border-color:#1b1b19; color:white}
+.filters>div:first-child button {font-size:14px; padding:7px 17px; border-radius:32px; border:1px solid #dbdbd5}
+.filters>div:first-child button:hover {background:#edede9; text-decoration:none}
+.filters>div:first-child [aria-pressed=true],.filters>div:first-child [aria-pressed=true]:hover {background:#1b1b19; border-color:#1b1b19; color:white}
 .grey {color:#70716b}
 .gallery {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px 20px}
 .preview {border-radius:18px; display:flex; align-items:center; justify-content:center; min-height:255px; height:100%; padding:28px; position:relative; overflow:hidden}
@@ -154,15 +272,15 @@ iframe {width:200%; height:200%; border:none; transform-origin:top left; transfo
 .frame button {position:absolute; inset:0; width:100%; height:100%}
 .frame:focus-within {outline:3px solid blue}
 .empty {padding:55px 0; text-align:center}
-.empty button,dialog a:not(.v-btn) {text-decoration:underline}
+.empty button,#catalog-dialog a:not(.v-btn) {text-decoration:underline}
 footer.row {font-size:14px; color:#62645e; padding:28px 0 40px; gap:15px; flex-wrap:wrap}
-dialog {width:min(710px,94%); max-height:88dvh; padding:28px; border:1px solid #ddd; border-radius:22px; background:var(--paper); color:inherit}
-dialog::backdrop {background:#17171775; backdrop-filter:blur(4px)}
-dialog h2 {font-size:30px}
-dialog p {margin:17px 0; line-height:1.6}
-dialog pre {white-space:pre-wrap; overflow-wrap:anywhere; max-height:44vh; overflow:auto; background:#202121; color:#f8f6ea; padding:20px; border-radius:13px; font:14px/1.6 Consolas,monospace}
-dialog .actions {margin-top:20px}
-dialog:has(.live) {width:min(1120px,96%)}
+#catalog-dialog {width:min(710px,94%); max-height:88dvh; padding:28px; border:1px solid #ddd; border-radius:22px; background:var(--paper); color:inherit}
+#catalog-dialog::backdrop {background:#17171775; backdrop-filter:blur(4px)}
+#catalog-dialog h2 {font-size:30px}
+#catalog-dialog p {margin:17px 0; line-height:1.6}
+#catalog-dialog pre {white-space:pre-wrap; overflow-wrap:anywhere; max-height:44vh; overflow:auto; background:#202121; color:#f8f6ea; padding:20px; border-radius:13px; font:14px/1.6 Consolas,monospace}
+#catalog-dialog .actions {margin-top:20px}
+#catalog-dialog:has(.live) {width:min(1120px,96%)}
 .live {width:100%; height:58dvh; transform:none; pointer-events:auto; margin-top:15px; border:1px solid var(--rule); border-radius:9px}
 #notice:not(:empty) {position:fixed; z-index:5; left:50%; bottom:22px; transform:translateX(-50%); background:#151613; color:white; padding:12px 18px; border-radius:30px; text-align:center; min-width:240px}
 @media(max-width:1000px){
@@ -177,13 +295,45 @@ dialog:has(.live) {width:min(1120px,96%)}
   h1 {font-size:clamp(64px,17vw,95px); margin:14px 0}
   .art {height:clamp(235px,64vw,340px)} .controls {bottom:15px;right:0}
   .intro .actions {margin-top:22px} .heading {align-items:stretch; flex-direction:column; gap:17px}
-  .search input {flex:1;min-width:0} .filters {margin:16px 0 20px} .filters button {font-size:13px; padding:7px 12px}
+  .search input {flex:1;min-width:0} .filters {margin:16px 0 20px} .filters>div:first-child button {font-size:13px; padding:7px 12px}
   #count,kbd {display:none} main>section+section {padding:26px 0 40px}
-  .gallery,.gallery:not(.duo) {grid-template-columns:1fr} dialog {padding:19px}
+  .gallery,.gallery:not(.duo) {grid-template-columns:1fr} #catalog-dialog {padding:19px}
   .preview {min-height:235px; padding:20px} .frame {aspect-ratio:1.25}
 }
-@media(max-width:390px){.intro :is(.v-btn,.outline){padding:10px 12px; gap:6px; font-size:13px} .filters button {padding:7px 9px}}
+@media(max-width:390px){.intro :is(.v-btn,.outline){padding:10px 12px; gap:6px; font-size:13px} .filters>div:first-child button {padding:7px 9px}}
 @media(prefers-reduced-motion:reduce){:root {scroll-behavior:auto}}
+
+.filters,.filters>div:first-child {flex-wrap:wrap;gap:7px}
+.filters {row-gap:14px}
+.filters .tuning {gap:18px}
+#palette {display:flex;gap:6px;align-items:center}
+.swatch {height:29px;width:29px;background:var(--swatch);border:3px solid var(--paper);border-radius:100%}
+.swatch[aria-pressed=true] {outline:1.5px solid var(--swatch)}
+.swatch:focus-visible {outline:3px solid #2966fd;outline-offset:3px}
+#cards article {scroll-margin-top:24px}
+#cards article:target>.preview {outline:2px solid #191919;outline-offset:3px}
+.preview:has(.v-box),.preview:has(.v-compare) {padding:22px}
+.preview .v-box:not(dialog) {max-width:290px}
+.preview .v-rating {max-width:255px}
+.preview .v-compare {max-width:340px}
+.compare {background:#302337}
+.slides,.file,.estimate {background:#e8dfd1}
+.dialog,.timeline,.rating {background:#ceddf6}
+.toast,.slots,.coupon {background:#dbd0ff}
+.checklist,.filter,.variants {background:#c9e6d9}
+.range,.quantity,.number {background:#f8e6ab}
+.counter,.flip,.crumbs {background:#efc5b9}
+.switch,.password,.banner {background:#e2e4de}
+@media(max-width:980px) {
+  .filters {align-items:start;flex-direction:column}
+  .filters .tuning {width:100%;justify-content:space-between}
+  #count {display:block}
+}
+@media(max-width:520px) {
+  .filters>div:first-child {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .filters>div:first-child button {padding:8px 0}
+  .preview:has(.v-box),.preview:has(.v-compare) {padding:16px}
+}
 </style>
 </head>
 <body>
@@ -195,7 +345,7 @@ dialog:has(.live) {width:min(1120px,96%)}
 <main id="top" class="wrap">
 <section class="hero">
 <div class="intro">
-<div class="micro"><i></i> OPEN SOURCE &nbsp; / &nbsp; V0.1.0</div>
+<div class="micro"><i></i> OPEN SOURCE &nbsp; / &nbsp; V0.2.0</div>
 <h1>Velora UI<span>.</span></h1>
 <p>Interactive components and motion effects for the web. Copy the code or download a working page.</p>
 <div class="actions"><a href="#components" class="v-btn">Explore components <span>↓</span></a><button class="outline" data-docs>Get started <span>↗</span></button></div>
@@ -203,9 +353,9 @@ dialog:has(.live) {width:min(1120px,96%)}
 <div class="art"><canvas aria-hidden="true"></canvas><div class="controls"><button id="pause" aria-label="Pause animation">Ⅱ</button><button id="next" aria-label="Next shape">↻</button></div></div>
 </section>
 <section id="components">
-<div class="row heading"><h2>Components <sup>08</sup></h2>
+<div class="row heading"><h2>Components <sup>30</sup></h2>
 <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input aria-label="Search components" type="search" placeholder="Search components"><kbd>/</kbd></label></div>
-<div class="row filters"><div role="group" aria-label="Filter by category"><button aria-pressed="true">All</button><button aria-pressed="false">Elements</button><button aria-pressed="false">Motion</button><button aria-pressed="false">Blocks</button></div><span class="micro grey" id="count" role="status"></span></div>
+<div class="row filters"><div role="group" aria-label="Filter by category"><button aria-pressed="true">All</button><button aria-pressed="false">Elements</button><button aria-pressed="false">Motion</button><button aria-pressed="false">Blocks</button><button aria-pressed="false">Forms</button><button aria-pressed="false">Commerce</button></div><div class="tuning"><span class="micro grey" id="count" role="status"></span><div id="palette" role="group" aria-label="Component accent"></div></div></div>
 <div class="gallery" id="cards"></div>
 <div class="empty" hidden>No matches. <button id="reset">Clear filters</button></div>
 </section>
@@ -215,10 +365,10 @@ dialog:has(.live) {width:min(1120px,96%)}
 </section>
 </main>
 <footer class="wrap row"><span>© 2026 Velora UI contributors</span><button data-license>MIT License</button><a href="#top">Back to top ↑</a></footer>
-<dialog aria-labelledby="modal-title"><div class="row"><h2 id="modal-title"></h2><button class="close" aria-label="Close dialog">×</button></div>
+<dialog id="catalog-dialog" aria-labelledby="modal-title"><div class="row"><h2 id="modal-title"></h2><button class="close" aria-label="Close dialog">×</button></div>
 <div id="inside"></div><div class="actions" id="tools"></div></dialog>
 <div id="notice" role="status"></div>
-<script>/*! Velora UI 0.1.0 | MIT | Copyright 2026 VELORA UI contributors */
+<script>/*! Velora UI 0.2.0 | MIT | Copyright 2026 VELORA UI contributors */
 (() => {
   'use strict';
   const initialized = new WeakSet();
@@ -313,10 +463,175 @@ dialog:has(.live) {width:min(1120px,96%)}
     node.classList.add('v-waiting');
     observer.observe(node);
   }
+  // Controls are scoped to one example so multiple copies can share a page.
+  function widget(root) {
+    const find = selector => root.querySelector(selector);
+    const all = selector => [...root.querySelectorAll(selector)];
+    const input = find('input,textarea');
+    const output = find('output');
+    const button = find('button');
+    function bind(render) {
+      root.addEventListener('input', render);
+      root.addEventListener('change', render);
+      root.closest('form')?.addEventListener('reset', () => queueMicrotask(render));
+      render();
+    }
+
+    switch (root.dataset.vWidget) {
+      case 'compare':
+        bind(() => {
+          root.style.setProperty('--v-split', input.value + '%');
+          input.setAttribute('aria-valuetext',input.value + '% before');
+        });
+        break;
+      case 'slides': {
+        const slides = all('blockquote');
+        let index = 0;
+        function show(step) {
+          index = (index + step + slides.length) % slides.length;
+          slides.forEach((slide, i) => { slide.hidden = i !== index; });
+          output.textContent = (index+1) + ' / ' + slides.length;
+        }
+        find('[data-prev]').onclick = () => show(-1);
+        find('[data-next]').onclick = () => show(1);
+        show(0);
+        break;
+      }
+      case 'dialog':
+        button.onclick = () => find('dialog').showModal();
+        find('[data-close]').onclick = () => find('dialog').close();
+        break;
+      case 'toast': {
+        let timer;
+        button.onclick = () => {
+          clearTimeout(timer);
+          output.textContent = button.dataset.message;
+          timer = setTimeout(() => { output.textContent = ''; }, 3200);
+        };
+        break;
+      }
+      case 'checklist':
+        bind(() => {
+          const count = all(':checked').length;
+          const progress = find('progress');
+          progress.max = all('input').length;
+          progress.value = count;
+          output.textContent = count + ' of ' + progress.max + ' complete';
+        });
+        break;
+      case 'range':
+        bind(() => { output.textContent = input.value + ' ' + (root.dataset.unit || ''); });
+        break;
+      case 'counter':
+        bind(() => { output.textContent = input.value.length + ' / ' + input.maxLength; });
+        break;
+      case 'password':
+        button.onclick = () => {
+          const reveal = input.type === 'password';
+          input.type = reveal ? 'text' : 'password';
+          button.textContent = reveal ? 'Hide' : 'Show';
+        };
+        break;
+      case 'filter':
+        bind(() => {
+          const term = input.value.trim().toLowerCase();
+          const rows = all('li');
+          for (const row of rows) row.hidden = !row.textContent.toLowerCase().includes(term);
+          output.textContent = rows.every(row => row.hidden) ? 'No matches' : '';
+        });
+        break;
+      case 'quantity':
+        for (const control of all('button')) {
+          control.onclick = () => {
+            if (control.hasAttribute('data-minus')) input.stepDown();
+            else input.stepUp();
+            input.dispatchEvent(new Event('input',{bubbles:true}));
+            input.dispatchEvent(new Event('change',{bubbles:true}));
+          };
+        }
+        bind(() => {
+          find('[data-minus]').disabled = input.valueAsNumber <= Number(input.min);
+          find('[data-plus]').disabled = input.valueAsNumber >= Number(input.max);
+        });
+        break;
+      case 'estimate':
+        bind(() => {
+          const sum = all('input:checked').reduce((total, item) => total + Number(item.value), Number(root.dataset.base));
+          output.textContent = sum + ' ' + root.dataset.unit;
+        });
+        break;
+      case 'variants':
+        bind(() => {
+          const choice = find('option:checked');
+          root.style.setProperty('--v-product', choice.dataset.color);
+          output.textContent = choice.dataset.price;
+        });
+        break;
+      case 'coupon':
+        button.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(input.value);
+            output.textContent = 'Code copied';
+          } catch {
+            input.focus();
+            input.select();
+            output.textContent = 'Code selected. Copy it manually.';
+          }
+        };
+        break;
+      case 'file':
+        bind(() => { output.textContent = input.files[0]?.name || 'No file selected'; });
+        break;
+      case 'number': {
+        let frame;
+        const target = Number(output.dataset.target);
+        function play() {
+          cancelAnimationFrame(frame);
+          const start = performance.now();
+          function tick(now) {
+            const t = reduced.matches ? 1 : Math.min(1, Math.max(0,(now-start)/1000));
+            output.textContent = Math.round(target * (1-(1-t)**3));
+            if (t < 1) frame = requestAnimationFrame(tick);
+          }
+          tick(start);
+        }
+        button.onclick = play;
+        if ('IntersectionObserver' in window) {
+          const watcher = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) { watcher.disconnect(); play(); }
+          });
+          watcher.observe(root);
+        }
+        break;
+      }
+      case 'flip':
+        root.onclick = () => {
+          const flipped = root.getAttribute('aria-pressed') !== 'true';
+          root.setAttribute('aria-pressed',String(flipped));
+          find('[data-front]').setAttribute('aria-hidden',String(flipped));
+          find('[data-back]').setAttribute('aria-hidden',String(!flipped));
+        };
+        break;
+      case 'banner':
+        button.onclick = () => {
+          find('[data-banner]').hidden = true;
+          find('[data-restore]').hidden = false;
+          find('[data-restore]').focus();
+        };
+        find('[data-restore]').onclick = () => {
+          find('[data-restore]').hidden = true;
+          find('[data-banner]').hidden = false;
+          button.focus();
+        };
+        break;
+    }
+  }
+
   function init(root = document) {
-    for (const node of root.querySelectorAll('[data-v-tabs],[data-v-tilt],[data-v-menu],[data-v-reveal]')) {
+    for (const node of root.querySelectorAll('[data-v-tabs],[data-v-tilt],[data-v-menu],[data-v-reveal],[data-v-widget]')) {
       if (initialized.has(node)) continue;
       initialized.add(node);
+      if (node.hasAttribute('data-v-widget')) widget(node);
       if (node.hasAttribute('data-v-tabs')) tabs(node);
       if (node.hasAttribute('data-v-tilt')) tilt(node);
       if (node.hasAttribute('data-v-menu')) menu(node);
@@ -328,7 +643,7 @@ dialog:has(.live) {width:min(1120px,96%)}
   else init();
 })();
 </script>
-<script>const bundle = {"css":"/*! Velora UI 0.1.0 | MIT | Copyright 2026 VELORA UI contributors */\n:where(.v-btn,.v-pass,.v-faq,.v-form,.v-price,[data-v-tabs],[data-v-menu],.v-reveal) {\n  font: 500 15px/1.45 system-ui,sans-serif;\n  color:var(--v-ink,#191919);\n  box-sizing:border-box;\n}\n:where(.v-form,.v-faq,[data-v-tabs],[data-v-menu],.v-price) * {box-sizing:border-box}\n:where(.v-btn,.v-form input,.v-form textarea,.v-faq summary,[data-v-tabs] button,[data-v-menu] :is(button,a)):focus-visible {\n  outline:3px solid #2966fd; outline-offset:4px;\n}\n.v-btn {\n  display:inline-flex; align-items:center; justify-content:center; gap:1.6em;\n  background:var(--v-accent,#191919); color:var(--v-on-accent,white);\n  min-height:46px; padding:13px 23px; border:0; border-radius:50px;\n  cursor:pointer; font-weight:600; text-decoration:none; transition:transform .24s;\n}\n.v-btn span {font:normal 1.4em/1 Arial; transition:transform .25s}\n.v-btn:hover {transform:translateY(-3px)}\n.v-btn:hover span {transform:translate(3px,-3px)}\n.v-btn:active {transform:scale(.97)}\n[data-v-tilt] {\n  transition:transform .18s ease-out;\n  transform:perspective(750px) rotateX(var(--v-rx,0deg)) rotateY(var(--v-ry,0deg));\n}\n.v-pass {\n  position:relative; isolation:isolate; overflow:hidden; width:min(255px,100%); aspect-ratio:1.7;\n  padding:18px 20px; border:1px solid #ffffff50; border-radius:16px; color:white;\n  display:flex; flex-direction:column; justify-content:space-between;\n  background:radial-gradient(ellipse at 92% 10%,#9285ff,transparent 58%),linear-gradient(120deg,#15151a,#4c477a);\n  box-shadow:0 16px 30px #0005;\n}\n.v-pass::after {\n  content:\"\"; position:absolute; inset:-30% -36% -75% 23%; z-index:-1;\n  background:repeating-radial-gradient(ellipse at center,transparent 0 5px,#faf6ffac 6px,transparent 7px);\n  transform:rotate(-42deg) scaleX(.55);\n}\n.v-pass strong {font-size:23px; letter-spacing:-1px}\n.v-pass small {font:11px monospace;letter-spacing:1px}\n[data-v-tabs],.v-faq,.v-form,.v-price {\n  background:var(--v-surface,white); width:min(100%,360px); border-radius:var(--v-radius,18px);\n  padding:20px; box-shadow:0 4px 14px #0000000a;\n}\n[data-v-tabs] [role=tablist] {display:flex; padding:4px; background:#eeefed; border-radius:50px}\n[data-v-tabs] button,[data-v-toggle] {padding:9px 12px; font:inherit; border:0; border-radius:50px; color:inherit; background:none; cursor:pointer; flex:1}\n[data-v-tabs] button[aria-selected=true] {background:var(--v-accent,#191919);color:var(--v-on-accent,white)}\n[data-v-panel] {padding:18px 4px 0}\n[data-v-panel] strong,.v-price strong {display:block; font-size:30px; letter-spacing:-1.5px}\n.v-faq summary {cursor:pointer; padding:13px 0; list-style:none; display:flex; justify-content:space-between;gap:12px}\n.v-faq summary::-webkit-details-marker {display:none}\n.v-faq summary::after {content:\"+\"}\n.v-faq details[open] summary::after {content:\"−\"}\n.v-faq details+details {border-top:1px solid #8884}\n.v-faq p,.v-price p {margin:0 0 16px; font-size:14px; font-weight:400}\n.v-form label {display:block; margin-bottom:13px}\n.v-form :is(input,textarea) {width:100%; display:block; font:inherit; padding:10px; margin-top:5px; background:white; color:#191919; border:1px solid #999; border-radius:8px; resize:vertical}\n.v-form .v-btn,.v-price .v-btn {width:100%}\n[data-v-menu] {container-type:inline-size; width:100%; padding:16px; border-radius:var(--v-radius,16px); background:var(--v-surface,white)}\n.v-bar,[data-v-links] {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px}\n[data-v-menu] a {text-decoration:none; color:inherit}\n[data-v-menu] a:hover {text-decoration:underline}\n[data-v-toggle] {display:none; background:#eee; color:#181818; flex:none}\n@container (max-width: 430px) {\n  .v-ready [data-v-toggle] {display:block}\n  .v-ready [data-v-links] {width:100%; flex-direction:column; align-items:start}\n  .v-ready:not(.v-open) [data-v-links] {display:none}\n}\n[data-v-reveal] {transition:opacity .55s,translate .6s cubic-bezier(.15,.7,.25,1)}\n[data-v-reveal].v-waiting {opacity:0; translate:0 22px; transition:none}\n[data-v-reveal]:focus-within {opacity:1; translate:none}\n.v-reveal {font-size:clamp(28px,3vw,44px); font-weight:650; letter-spacing:-.06em; line-height:1.04}\n@media (prefers-reduced-motion: reduce) {\n  .v-btn,.v-btn span,[data-v-tilt],[data-v-reveal] {transition:none!important; transform:none!important; opacity:1!important; translate:none!important}\n}\n","js":"/*! Velora UI 0.1.0 | MIT | Copyright 2026 VELORA UI contributors */\n(() => {\n  'use strict';\n  const initialized = new WeakSet();\n  const reduced = matchMedia('(prefers-reduced-motion: reduce)');\n  let sequence = 0;\n  function uid() {\n    let id;\n    do { id = 'velora-' + ++sequence; } while (document.getElementById(id));\n    return id;\n  }\n  function tabs(root) {\n    const list = root.querySelector('[role=tablist]');\n    if (!list) return;\n    const items = [...list.querySelectorAll('button')];\n    const panels = [...root.querySelectorAll(':scope > [data-v-panel]')];\n    if (!items.length || panels.length !== items.length) return;\n    function select(index) {\n      items.forEach((item, i) => {\n        item.setAttribute('aria-selected', String(index === i));\n        item.tabIndex = index === i ? 0 : -1;\n        panels[i].hidden = index !== i;\n      });\n    }\n    items.forEach((item, i) => {\n      const panel = panels[i];\n      item.id ||= uid();\n      panel.id ||= uid();\n      panel.tabIndex = 0;\n      panel.setAttribute('role', 'tabpanel');\n      panel.setAttribute('aria-labelledby', item.id);\n      item.setAttribute('role', 'tab');\n      item.setAttribute('aria-controls', panel.id);\n      item.addEventListener('click', () => select(i));\n      item.addEventListener('keydown', event => {\n        const n = items.length;\n        const next = {ArrowRight: (i+1)%n, ArrowLeft: (i+n-1)%n, Home: 0, End: n-1}[event.key];\n        if (!Number.isInteger(next)) return;\n        event.preventDefault();\n        select(next);\n        items[next].focus();\n      });\n    });\n    select(Math.max(0, items.findIndex(item => item.getAttribute('aria-selected') === 'true')));\n  }\n\n  function tilt(node) {\n    const reset = () => {\n      node.style.removeProperty('--v-rx');\n      node.style.removeProperty('--v-ry');\n    };\n    node.addEventListener('pointermove', e => {\n      if (reduced.matches || e.pointerType === 'touch') return reset();\n      const box = node.getBoundingClientRect();\n      node.style.setProperty('--v-rx', (0.5-(e.clientY-box.top)/box.height)*17+'deg');\n      node.style.setProperty('--v-ry', ((e.clientX-box.left)/box.width-0.5)*22+'deg');\n    });\n    node.addEventListener('pointerleave', reset);\n    node.addEventListener('pointercancel', reset);\n  }\n\n  function menu(node) {\n    const toggle = node.querySelector('[data-v-toggle]');\n    const links = node.querySelector('[data-v-links]');\n    if (!toggle || !links) return;\n    links.id ||= uid();\n    toggle.setAttribute('aria-controls', links.id);\n    function set(open) {\n      toggle.setAttribute('aria-expanded', String(open));\n      node.classList.toggle('v-open', open);\n    }\n    set(false);\n    node.classList.add('v-ready');\n    toggle.onclick = () => set(!node.classList.contains('v-open'));\n    links.addEventListener('click', e => { if (e.target.closest('a')) set(false); });\n    node.addEventListener('keydown', e => {\n      if (e.key === 'Escape' && node.classList.contains('v-open')) {\n        set(false);\n        toggle.focus();\n      }\n    });\n    node.addEventListener('focusout', e => { if (!node.contains(e.relatedTarget)) set(false); });\n  }\n\n  const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {\n    for (const entry of entries) if (entry.isIntersecting) {\n      entry.target.classList.remove('v-waiting');\n      observer.unobserve(entry.target);\n    }\n  });\n  function reveal(node) {\n    if (!observer || reduced.matches) return;\n    node.classList.add('v-waiting');\n    observer.observe(node);\n  }\n  function init(root = document) {\n    for (const node of root.querySelectorAll('[data-v-tabs],[data-v-tilt],[data-v-menu],[data-v-reveal]')) {\n      if (initialized.has(node)) continue;\n      initialized.add(node);\n      if (node.hasAttribute('data-v-tabs')) tabs(node);\n      if (node.hasAttribute('data-v-tilt')) tilt(node);\n      if (node.hasAttribute('data-v-menu')) menu(node);\n      if (node.hasAttribute('data-v-reveal')) reveal(node);\n    }\n  }\n  window.Velora = { init, reveal };\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init());\n  else init();\n})();\n","license":"MIT License\n\nCopyright (c) 2026 VELORA UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n","forma":"\u003c!doctype html>\n\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>Forma — Design studio\u003c/title>\n\u003c!--style-->\n\u003cstyle>\nbody{margin:0 auto;padding:3% 6%;background:#c9c4fe;font:18px/1.5 Arial,sans-serif;color:#191926;--v-surface:transparent}\n[data-v-menu]{padding:0} .v-bar strong{font:bold 31px Arial;letter-spacing:-2px}\nsection{padding:60px 0;border-bottom:1px solid #1b173977}\nh1,h2,p{margin:0 0 25px}h1{font-size:clamp(64px,11vw,175px);line-height:.88;letter-spacing:-.085em}\nh2{font-size:38px;letter-spacing:-2px}p{max-width:400px}\n.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center}\n.art{width:100%;aspect-ratio:1;background:repeating-radial-gradient(ellipse at 63% 46%,#17152a 0 4%,transparent 4.2% 6%);border-radius:68% 32% 37% 63%/45% 45% 55% 55%;rotate:-18deg}\n.v-faq{width:100%;max-width:700px;padding:0;box-shadow:none;font-size:21px}\n@media(max-width:600px){.hero{grid-template-columns:1fr}.art{width:65%;margin:36px auto 0}section{padding:45px 0}}\n\u003c/style>\u003c/head>\n\u003cbody>\n\u003cnav data-v-menu aria-label=\"Studio\">\u003cdiv class=\"v-bar\">\u003cstrong>Forma®\u003c/strong>\u003cbutton data-v-toggle>Menu\u003c/button>\u003cdiv data-v-links>\u003ca href=\"#services\">Services\u003c/a>\u003ca href=\"#contact\">Contact ↗\u003c/a>\u003c/div>\u003c/div>\u003c/nav>\n\u003cmain>\u003csection class=\"hero\">\u003cdiv>\u003ch1>Shape\u003cbr>what’s\u003cbr>next.\u003c/h1>\u003cp>We design identities and websites for independent businesses.\u003c/p>\u003ca class=\"v-btn\" href=\"#contact\">Work with us \u003cspan>↗\u003c/span>\u003c/a>\u003c/div>\u003cdiv class=\"art\" data-v-tilt aria-hidden=\"true\">\u003c/div>\u003c/section>\n\u003csection id=\"services\" data-v-reveal>\u003ch2>Our services\u003c/h2>\u003cdiv class=\"v-faq\">\u003cdetails>\u003csummary>01 &nbsp; Brand identity\u003c/summary>\u003cp>A visual system with a logo, colors, typography and guidelines for everyday use.\u003c/p>\u003c/details>\u003cdetails>\u003csummary>02 &nbsp; Web design\u003c/summary>\u003cp>Page structure, prototypes and responsive websites tailored to your content.\u003c/p>\u003c/details>\u003c/div>\u003c/section>\n\u003csection id=\"contact\">\u003ch2>Tell us about your project.\u003c/h2>\u003ca class=\"v-btn\" href=\"mailto:studio@example.com\">studio@example.com \u003cspan>↗\u003c/span>\u003c/a>\u003c/section>\u003c/main>\n\u003c!--script-->\u003c/body>\u003c/html>\n","lino":"\u003c!doctype html>\n\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>Lino — Coffee bar\u003c/title>\n\u003c!--style-->\n\u003cstyle>\nbody{margin:0;background:#f9ecd4;color:#4e2319;font:18px/1.5 Arial,sans-serif;--v-accent:#4e2319;--v-surface:#fff8e9;--v-ink:#4e2319}\n[data-v-menu]{background:transparent;padding:16px 6%}.v-bar strong{font:bold italic 38px Georgia;letter-spacing:-3px}\nsection{padding:54px 7%}h1,h2{font:normal clamp(52px,8.5vw,150px)/.95 Georgia;letter-spacing:-.075em;margin:0}\n.hero{background:#fbae56;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:6%}\nsvg{width:100%;color:#512215;rotate:-9deg}h2{font-size:54px;margin-bottom:24px}\n[data-v-tabs]{width:min(700px,100%);margin-top:24px}p{max-width:380px;margin:18px 0 28px}\ndl{display:grid;grid-template-columns:1fr auto;gap:18px;margin:10px 0}dd{font-weight:bold}\n#visit{background:#4e2319;color:#f9ecd4}#visit a{color:inherit}\n@media(max-width:560px){.hero{display:block}svg{display:block;width:70%;margin:30px auto 0}}\n\u003c/style>\u003c/head>\n\u003cbody>\n\u003cnav data-v-menu aria-label=\"Cafe\">\u003cdiv class=\"v-bar\">\u003cstrong>Lino.\u003c/strong>\u003cbutton data-v-toggle>Menu\u003c/button>\u003cdiv data-v-links>\u003ca href=\"#menu\">Our menu\u003c/a>\u003ca href=\"#visit\">Visit us ↗\u003c/a>\u003c/div>\u003c/div>\u003c/nav>\n\u003cmain>\u003csection class=\"hero\">\u003cdiv>\u003ch1>Slow coffee.\u003cbr>\u003ci>Warm buns.\u003c/i>\u003c/h1>\u003cp>Small batch roasts and pastries made fresh each morning in Tychy.\u003c/p>\u003ca class=\"v-btn\" href=\"#menu\">See menu \u003cspan>↓\u003c/span>\u003c/a>\u003c/div>\n\u003csvg viewBox=\"0 0 400 400\" aria-hidden=\"true\">\u003ccircle cx=\"200\" cy=\"200\" r=\"196\" fill=\"#ffdfaa\"/>\u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"12\" stroke-linecap=\"round\">\u003cpath d=\"M265 170C370 121 357 270 273 252M85 310H311\"/>\u003cpath d=\"M139 119q-25-24-1-56m45 55q-25-24-1-56m45 55q-25-24-1-56\"/>\u003c/g>\u003cpath fill=\"currentColor\" d=\"M71 145H292Q296 299 181 298T71 145\"/>\u003cpath stroke=\"#ffdfaa\" fill=\"none\" stroke-width=\"9\" stroke-linecap=\"round\" d=\"M111 179q0 52 41 74\"/>\u003c/svg>\u003c/section>\n\u003csection id=\"menu\">\u003ch2>Our menu\u003c/h2>\u003cdiv data-v-tabs>\u003cdiv role=\"tablist\" aria-label=\"Menu category\">\u003cbutton>Coffee\u003c/button>\u003cbutton>Bakery\u003c/button>\u003c/div>\n\u003cdiv data-v-panel>\u003cdl>\u003cdt>Espresso\u003c/dt>\u003cdd>9 zł\u003c/dd>\u003cdt>Flat white\u003c/dt>\u003cdd>16 zł\u003c/dd>\u003cdt>Batch brew\u003c/dt>\u003cdd>14 zł\u003c/dd>\u003c/dl>\u003c/div>\n\u003cdiv data-v-panel>\u003cdl>\u003cdt>Cardamom bun\u003c/dt>\u003cdd>14 zł\u003c/dd>\u003cdt>Almond croissant\u003c/dt>\u003cdd>17 zł\u003c/dd>\u003c/dl>\u003c/div>\u003c/div>\u003c/section>\n\u003csection id=\"visit\">\u003ch2>Come by.\u003c/h2>\u003cp>Tychy, Poland\u003cbr>Tuesday – Sunday · 8 am – 5 pm\u003c/p>\u003ca href=\"mailto:lino@example.com\">lino@example.com ↗\u003c/a>\u003c/section>\u003c/main>\n\u003c!--script-->\u003c/body>\u003c/html>\n"};</script>
+<script>const bundle = {"css":"/*! Velora UI 0.2.0 | MIT | Copyright 2026 VELORA UI contributors */\n:where(.v-btn,.v-pass,.v-faq,.v-form,.v-price,[data-v-tabs],[data-v-menu],.v-reveal) {\n  font: 500 15px/1.45 system-ui,sans-serif;\n  color:var(--v-ink,#191919);\n  box-sizing:border-box;\n}\n:where(.v-form,.v-faq,[data-v-tabs],[data-v-menu],.v-price) * {box-sizing:border-box}\n:where(.v-btn,.v-form input,.v-form textarea,.v-faq summary,[data-v-tabs] button,[data-v-menu] :is(button,a)):focus-visible {\n  outline:3px solid #2966fd; outline-offset:4px;\n}\n.v-btn {\n  display:inline-flex; align-items:center; justify-content:center; gap:1.6em;\n  background:var(--v-accent,#191919); color:var(--v-on-accent,white);\n  min-height:46px; padding:13px 23px; border:0; border-radius:50px;\n  cursor:pointer; font-weight:600; text-decoration:none; transition:transform .24s;\n}\n.v-btn span {font:normal 1.4em/1 Arial; transition:transform .25s}\n.v-btn:hover {transform:translateY(-3px)}\n.v-btn:hover span {transform:translate(3px,-3px)}\n.v-btn:active {transform:scale(.97)}\n[data-v-tilt] {\n  transition:transform .18s ease-out;\n  transform:perspective(750px) rotateX(var(--v-rx,0deg)) rotateY(var(--v-ry,0deg));\n}\n.v-pass {\n  position:relative; isolation:isolate; overflow:hidden; width:min(255px,100%); aspect-ratio:1.7;\n  padding:18px 20px; border:1px solid #ffffff50; border-radius:16px; color:white;\n  display:flex; flex-direction:column; justify-content:space-between;\n  background:radial-gradient(ellipse at 92% 10%,#9285ff,transparent 58%),linear-gradient(120deg,#15151a,#4c477a);\n  box-shadow:0 16px 30px #0005;\n}\n.v-pass::after {\n  content:\"\"; position:absolute; inset:-30% -36% -75% 23%; z-index:-1;\n  background:repeating-radial-gradient(ellipse at center,transparent 0 5px,#faf6ffac 6px,transparent 7px);\n  transform:rotate(-42deg) scaleX(.55);\n}\n.v-pass strong {font-size:23px; letter-spacing:-1px}\n.v-pass small {font:11px monospace;letter-spacing:1px}\n[data-v-tabs],.v-faq,.v-form,.v-price {\n  background:var(--v-surface,white); width:min(100%,360px); border-radius:var(--v-radius,18px);\n  padding:20px; box-shadow:0 4px 14px #0000000a;\n}\n[data-v-tabs] [role=tablist] {display:flex; padding:4px; background:#eeefed; border-radius:50px}\n[data-v-tabs] button,[data-v-toggle] {padding:9px 12px; font:inherit; border:0; border-radius:50px; color:inherit; background:none; cursor:pointer; flex:1}\n[data-v-tabs] button[aria-selected=true] {background:var(--v-accent,#191919);color:var(--v-on-accent,white)}\n[data-v-panel] {padding:18px 4px 0}\n[data-v-panel] strong,.v-price strong {display:block; font-size:30px; letter-spacing:-1.5px}\n.v-faq summary {cursor:pointer; padding:13px 0; list-style:none; display:flex; justify-content:space-between;gap:12px}\n.v-faq summary::-webkit-details-marker {display:none}\n.v-faq summary::after {content:\"+\"}\n.v-faq details[open] summary::after {content:\"−\"}\n.v-faq details+details {border-top:1px solid #8884}\n.v-faq p,.v-price p {margin:0 0 16px; font-size:14px; font-weight:400}\n.v-form label {display:block; margin-bottom:13px}\n.v-form :is(input,textarea) {width:100%; display:block; font:inherit; padding:10px; margin-top:5px; background:white; color:#191919; border:1px solid #999; border-radius:8px; resize:vertical}\n.v-form .v-btn,.v-price .v-btn {width:100%}\n[data-v-menu] {container-type:inline-size; width:100%; padding:16px; border-radius:var(--v-radius,16px); background:var(--v-surface,white)}\n.v-bar,[data-v-links] {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px}\n[data-v-menu] a {text-decoration:none; color:inherit}\n[data-v-menu] a:hover {text-decoration:underline}\n[data-v-toggle] {display:none; background:#eee; color:#181818; flex:none}\n@container (max-width: 430px) {\n  .v-ready [data-v-toggle] {display:block}\n  .v-ready [data-v-links] {width:100%; flex-direction:column; align-items:start}\n  .v-ready:not(.v-open) [data-v-links] {display:none}\n}\n[data-v-reveal] {transition:opacity .55s,translate .6s cubic-bezier(.15,.7,.25,1)}\n[data-v-reveal].v-waiting {opacity:0; translate:0 22px; transition:none}\n[data-v-reveal]:focus-within {opacity:1; translate:none}\n.v-reveal {font-size:clamp(28px,3vw,44px); font-weight:650; letter-spacing:-.06em; line-height:1.04}\n@media (prefers-reduced-motion: reduce) {\n  .v-btn,.v-btn span,[data-v-tilt],[data-v-reveal] {transition:none!important; transform:none!important; opacity:1!important; translate:none!important}\n}\n\n/* Widgets introduced in 0.2 */\n.v-box, .v-compare, [data-v-widget] {\n  box-sizing:border-box; font:500 15px/1.45 system-ui,sans-serif;\n  color:var(--v-ink,#191919); accent-color:var(--v-accent,#191919);\n}\n:is(.v-box,[data-v-widget]) *, .v-box *::before {box-sizing:border-box}\n:is(.v-box,[data-v-widget]) [hidden] {display:none!important}\n:is(.v-box,[data-v-widget]) :focus-visible {outline:3px solid #2966fd; outline-offset:3px}\n.v-box {\n  width:min(100%,320px); min-width:0; margin:0; padding:20px; border:0;\n  background:var(--v-surface,white); border-radius:var(--v-radius,18px);\n  box-shadow:0 6px 20px #0000000a;\n}\n.v-box strong {font-size:17px; letter-spacing:-.03em}\n.v-box legend {float:left; font-weight:650; margin-bottom:12px; padding:0}\n.v-box legend+div {clear:both}\n.v-line {display:flex; align-items:center; justify-content:space-between; gap:9px}\n.v-icon {\n  border:none; font:inherit; font-weight:600; color:inherit; background:#86868b20;\n  cursor:pointer; padding:8px 13px; border-radius:30px; min-height:40px; min-width:40px;\n}\n.v-icon:hover:enabled {background:#86868b35}\n.v-icon:disabled {opacity:.4; cursor:default}\n.v-box label {display:block; cursor:pointer}\n.v-box :is(textarea,select,input[type=\"search\"],input[type=\"password\"],input[type=\"text\"],input[type=\"number\"]) {\n  width:100%; min-width:0; font:inherit; color:#191919; background:white;\n  border:1px solid #aaa; border-radius:9px; padding:10px; display:block;\n}\n.v-box :is(textarea,select) {margin-top:10px; resize:vertical}\n.v-box :is([type=checkbox],[type=radio]) {width:17px; height:17px; margin:0 5px 0 0; vertical-align:middle; cursor:pointer}\n.v-box [type=range],.v-box progress {width:100%; display:block; margin:14px 0}\n.v-box output {font-size:13px; display:block; margin-top:10px; overflow-wrap:anywhere}\n.v-line output {margin:0}\n.v-compare {width:min(100%,360px); position:relative; isolation:isolate; overflow:hidden; aspect-ratio:1.55; border-radius:var(--v-radius,18px)}\n.v-scene {\n  position:absolute; inset:0;\n  background:radial-gradient(circle at 68% 32%,#fff5a8 0 10%,transparent 10.4%),linear-gradient(170deg,#ff8343,#ffd992 62%,#ca6343);\n}\n.v-scene::before,.v-scene::after {content:\"\";position:absolute;inset:0;background:#b44535;clip-path:polygon(0 56%,17% 30%,47% 60%,62% 48%,73% 61%,100% 30%,100% 100%,0 100%)}\n.v-scene::after {background:#492635;clip-path:polygon(0 86%,32% 57%,64% 79%,84% 61%,100% 69%,100% 100%,0 100%)}\n.v-before {filter:grayscale(1);clip-path:inset(0 calc(100% - var(--v-split,44%)) 0 0)}\n.v-compare span {position:absolute;bottom:10px;left:12px;color:white;font-size:12px;text-shadow:0 1px 5px black}\n.v-compare span+span {left:auto;right:12px}\n.v-compare input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}\n.v-compare:focus-within {outline:3px solid #2966fd;outline-offset:3px}\n.v-compare::before,.v-compare::after {pointer-events:none; position:absolute; z-index:1; background:white; left:var(--v-split,44%); content:\"\"; top:0; height:100%; width:2px; transform:translateX(-50%)}\n.v-compare::after {content:\"↔\"; display:grid;place-items:center; color:#191919; width:34px;height:34px; top:50%; transform:translate(-50%,-50%);border-radius:100%}\n[data-v-widget=slides] blockquote {margin:0 0 20px; font-size:18px; line-height:1.3;letter-spacing:-.035em}\n[data-v-widget=slides] cite {display:block; font:13px system-ui; margin-top:14px; letter-spacing:0}\ndialog.v-box {margin:auto; width:min(90vw,340px); color:var(--v-ink,#191919); padding:25px}\ndialog.v-box::backdrop {background:#10101080}\ndialog.v-box p {margin:14px 0}\n[data-v-widget=toast] {position:relative}\n[data-v-widget=toast] output:not(:empty) {position:absolute;top:calc(100% + 12px);left:50%;translate:-50%;width:max-content;max-width:210px;text-align:center;background:#fff;color:#161616;padding:10px 14px;border-radius:12px;font-size:13px;box-shadow:0 6px 16px #2222}\n:is([data-v-widget=estimate],[data-v-widget=checklist]) label {margin:12px 0;font-size:14px}\n:is([data-v-widget=estimate],[data-v-widget=variants]) output {font-size:18px; font-weight:700}\n[data-v-widget=estimate] .v-line {border-top:1px solid #8885;padding-top:12px}\n[data-v-widget=range] output {font-size:32px; font-weight:650; letter-spacing:-.05em}\n[data-v-widget=counter] output {text-align:right}\n.v-switch input[type=checkbox] {appearance:none; width:48px; height:28px; border-radius:22px; background:#bbb; margin:0; position:relative}\n.v-switch input::before {content:\"\"; background:white; width:22px;height:22px;position:absolute;left:3px;top:3px; border-radius:100%;transition:translate .18s}\n.v-switch input:checked {background:var(--v-accent,#191919)}\n.v-switch input:checked::before {translate:20px}\n[data-v-widget=password] {position:relative}\n[data-v-widget=password] input:is([type=password],[type=text]) {margin-top:8px; padding-right:75px}\n[data-v-widget=password] button {position:absolute; right:24px;bottom:24px; font-size:13px;min-height:36px}\n[data-v-widget=filter] ul {padding:0;list-style:none;margin:12px 0 0}\n[data-v-widget=filter] li {padding:7px 0; border-top:1px solid #8883}\n[data-v-widget=quantity] {width:min(100%,210px);padding:10px;border-radius:60px}\n[data-v-widget=quantity] input[type=number] {appearance:textfield; border:0; text-align:center; font-size:20px; font-weight:600}\n[data-v-widget=quantity] input::-webkit-inner-spin-button {appearance:none}\n.v-mug {height:76px;width:86px;margin:6px auto 23px;position:relative;isolation:isolate; background:linear-gradient(90deg,#0002,#fff4 24%,transparent 72%,#0002),var(--v-product,#e17348);border-radius:6px 6px 25px 25px;box-shadow:0 12px 10px -8px #0005}\n.v-mug::before {content:\"\";position:absolute;z-index:-1;left:97%;top:9px;width:30px;height:47px;border:9px solid var(--v-product,#e17348);border-left:none;border-radius:0 50px 50px 0}\n.v-mug::after {content:\"\";position:absolute;inset:-4px 0 auto;height:9px;background:#0004;border-radius:100%;border:2px solid var(--v-product,#e17348)}\n.v-rating .v-line {gap:0}\n.v-rating label,.v-slots label,.v-file {position:relative}\n.v-rating input[type=radio],.v-slots input[type=radio],.v-file input[type=file] {position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}\n.v-rating span {display:block; font-size:30px; color:#ccc}\n.v-rating label:has(:checked) span,.v-rating label:has(~label :checked) span {color:var(--v-accent,#b05d00)}\n:is(.v-rating,.v-slots) input:focus-visible+span,.v-file:focus-within {outline:3px solid #2966fd; outline-offset:2px}\n[data-v-widget=coupon] .v-line {margin-top:12px}\n[data-v-widget=coupon] input {font:bold 16px monospace;letter-spacing:1px;width:100%;min-width:0;background:transparent;color:inherit;border:0}\n[data-v-widget=coupon] .v-btn {padding:10px 18px}\n.v-crumbs ol {display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none;font-size:14px}\n.v-crumbs a {color:inherit;text-decoration:underline;text-underline-offset:3px}\n.v-crumbs li+li::before {content:\"/\";opacity:.55;margin-right:7px}\n.v-timeline {list-style:none}\n.v-timeline li {position:relative;padding-left:28px}\n.v-timeline li+li {margin-top:19px}\n.v-timeline li::before {content:\"\";position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;background:var(--v-accent,#191919)}\n.v-timeline li:not(:last-child)::after {content:\"\";position:absolute;left:5px;top:17px;width:2px;height:calc(100% + 7px);background:#8885}\n.v-timeline [aria-current] {font-weight:750}\n.v-timeline [aria-current]::before {outline:2px solid; outline-offset:2px}\n.v-timeline [aria-current]~li::before {background:#aaa}\n.v-file {text-align:center;cursor:pointer;outline:1px dashed #888;outline-offset:-6px;padding:30px}\n.v-file b {font-size:30px;display:block}\n[data-v-widget=number] {text-align:center}\n[data-v-widget=number] output {font:bold 65px/1 Arial;letter-spacing:-.07em;margin:0}\n[data-v-widget=number] button {display:block;margin:14px auto 0;font-size:13px}\n[data-v-widget=flip] {width:min(100%,270px);height:155px;border:none;padding:0;background:none;cursor:pointer;position:relative;perspective:700px}\n[data-v-widget=flip] span {position:absolute;inset:0;display:grid;place-content:center;backface-visibility:hidden;transition:transform .48s;border-radius:var(--v-radius,18px);font-size:25px;font-weight:650;letter-spacing:-.04em;color:white;background:linear-gradient(135deg,#444b9a,#231745)}\n[data-v-widget=flip] small {font:14px system-ui;letter-spacing:0;margin-top:8px}\n[data-v-widget=flip] [data-back] {transform:rotateY(-180deg);background:#222}\n[data-v-widget=flip][aria-pressed=true] [data-front] {transform:rotateY(180deg)}\n[data-v-widget=flip][aria-pressed=true] [data-back] {transform:rotateY(0deg)}\n.v-slots>div {display:grid;grid-template-columns:repeat(3,1fr);gap:7px}\n.v-slots span {display:block;text-align:center;border:1px solid #8887;border-radius:9px;padding:10px 0;font-size:14px}\n.v-slots input:checked+span {background:var(--v-accent,#191919);color:var(--v-on-accent,white)}\n.v-slots input:disabled {cursor:not-allowed}\n.v-slots input:disabled+span {opacity:.5;text-decoration:line-through}\n@media (prefers-reduced-motion:reduce) {\n  [data-v-widget=flip] span,.v-switch input::before {transition:none}\n}\n@media (forced-colors:active) {\n  .v-switch input[type=checkbox],.v-rating input[type=radio],.v-slots input[type=radio] {appearance:auto;position:static;opacity:1;width:auto;height:auto}\n  .v-switch input::before,.v-rating span {display:none}\n}\n","js":"/*! Velora UI 0.2.0 | MIT | Copyright 2026 VELORA UI contributors */\n(() => {\n  'use strict';\n  const initialized = new WeakSet();\n  const reduced = matchMedia('(prefers-reduced-motion: reduce)');\n  let sequence = 0;\n  function uid() {\n    let id;\n    do { id = 'velora-' + ++sequence; } while (document.getElementById(id));\n    return id;\n  }\n  function tabs(root) {\n    const list = root.querySelector('[role=tablist]');\n    if (!list) return;\n    const items = [...list.querySelectorAll('button')];\n    const panels = [...root.querySelectorAll(':scope > [data-v-panel]')];\n    if (!items.length || panels.length !== items.length) return;\n    function select(index) {\n      items.forEach((item, i) => {\n        item.setAttribute('aria-selected', String(index === i));\n        item.tabIndex = index === i ? 0 : -1;\n        panels[i].hidden = index !== i;\n      });\n    }\n    items.forEach((item, i) => {\n      const panel = panels[i];\n      item.id ||= uid();\n      panel.id ||= uid();\n      panel.tabIndex = 0;\n      panel.setAttribute('role', 'tabpanel');\n      panel.setAttribute('aria-labelledby', item.id);\n      item.setAttribute('role', 'tab');\n      item.setAttribute('aria-controls', panel.id);\n      item.addEventListener('click', () => select(i));\n      item.addEventListener('keydown', event => {\n        const n = items.length;\n        const next = {ArrowRight: (i+1)%n, ArrowLeft: (i+n-1)%n, Home: 0, End: n-1}[event.key];\n        if (!Number.isInteger(next)) return;\n        event.preventDefault();\n        select(next);\n        items[next].focus();\n      });\n    });\n    select(Math.max(0, items.findIndex(item => item.getAttribute('aria-selected') === 'true')));\n  }\n\n  function tilt(node) {\n    const reset = () => {\n      node.style.removeProperty('--v-rx');\n      node.style.removeProperty('--v-ry');\n    };\n    node.addEventListener('pointermove', e => {\n      if (reduced.matches || e.pointerType === 'touch') return reset();\n      const box = node.getBoundingClientRect();\n      node.style.setProperty('--v-rx', (0.5-(e.clientY-box.top)/box.height)*17+'deg');\n      node.style.setProperty('--v-ry', ((e.clientX-box.left)/box.width-0.5)*22+'deg');\n    });\n    node.addEventListener('pointerleave', reset);\n    node.addEventListener('pointercancel', reset);\n  }\n\n  function menu(node) {\n    const toggle = node.querySelector('[data-v-toggle]');\n    const links = node.querySelector('[data-v-links]');\n    if (!toggle || !links) return;\n    links.id ||= uid();\n    toggle.setAttribute('aria-controls', links.id);\n    function set(open) {\n      toggle.setAttribute('aria-expanded', String(open));\n      node.classList.toggle('v-open', open);\n    }\n    set(false);\n    node.classList.add('v-ready');\n    toggle.onclick = () => set(!node.classList.contains('v-open'));\n    links.addEventListener('click', e => { if (e.target.closest('a')) set(false); });\n    node.addEventListener('keydown', e => {\n      if (e.key === 'Escape' && node.classList.contains('v-open')) {\n        set(false);\n        toggle.focus();\n      }\n    });\n    node.addEventListener('focusout', e => { if (!node.contains(e.relatedTarget)) set(false); });\n  }\n\n  const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {\n    for (const entry of entries) if (entry.isIntersecting) {\n      entry.target.classList.remove('v-waiting');\n      observer.unobserve(entry.target);\n    }\n  });\n  function reveal(node) {\n    if (!observer || reduced.matches) return;\n    node.classList.add('v-waiting');\n    observer.observe(node);\n  }\n  // Controls are scoped to one example so multiple copies can share a page.\n  function widget(root) {\n    const find = selector => root.querySelector(selector);\n    const all = selector => [...root.querySelectorAll(selector)];\n    const input = find('input,textarea');\n    const output = find('output');\n    const button = find('button');\n    function bind(render) {\n      root.addEventListener('input', render);\n      root.addEventListener('change', render);\n      root.closest('form')?.addEventListener('reset', () => queueMicrotask(render));\n      render();\n    }\n\n    switch (root.dataset.vWidget) {\n      case 'compare':\n        bind(() => {\n          root.style.setProperty('--v-split', input.value + '%');\n          input.setAttribute('aria-valuetext',input.value + '% before');\n        });\n        break;\n      case 'slides': {\n        const slides = all('blockquote');\n        let index = 0;\n        function show(step) {\n          index = (index + step + slides.length) % slides.length;\n          slides.forEach((slide, i) => { slide.hidden = i !== index; });\n          output.textContent = (index+1) + ' / ' + slides.length;\n        }\n        find('[data-prev]').onclick = () => show(-1);\n        find('[data-next]').onclick = () => show(1);\n        show(0);\n        break;\n      }\n      case 'dialog':\n        button.onclick = () => find('dialog').showModal();\n        find('[data-close]').onclick = () => find('dialog').close();\n        break;\n      case 'toast': {\n        let timer;\n        button.onclick = () => {\n          clearTimeout(timer);\n          output.textContent = button.dataset.message;\n          timer = setTimeout(() => { output.textContent = ''; }, 3200);\n        };\n        break;\n      }\n      case 'checklist':\n        bind(() => {\n          const count = all(':checked').length;\n          const progress = find('progress');\n          progress.max = all('input').length;\n          progress.value = count;\n          output.textContent = count + ' of ' + progress.max + ' complete';\n        });\n        break;\n      case 'range':\n        bind(() => { output.textContent = input.value + ' ' + (root.dataset.unit || ''); });\n        break;\n      case 'counter':\n        bind(() => { output.textContent = input.value.length + ' / ' + input.maxLength; });\n        break;\n      case 'password':\n        button.onclick = () => {\n          const reveal = input.type === 'password';\n          input.type = reveal ? 'text' : 'password';\n          button.textContent = reveal ? 'Hide' : 'Show';\n        };\n        break;\n      case 'filter':\n        bind(() => {\n          const term = input.value.trim().toLowerCase();\n          const rows = all('li');\n          for (const row of rows) row.hidden = !row.textContent.toLowerCase().includes(term);\n          output.textContent = rows.every(row => row.hidden) ? 'No matches' : '';\n        });\n        break;\n      case 'quantity':\n        for (const control of all('button')) {\n          control.onclick = () => {\n            if (control.hasAttribute('data-minus')) input.stepDown();\n            else input.stepUp();\n            input.dispatchEvent(new Event('input',{bubbles:true}));\n            input.dispatchEvent(new Event('change',{bubbles:true}));\n          };\n        }\n        bind(() => {\n          find('[data-minus]').disabled = input.valueAsNumber \u003c= Number(input.min);\n          find('[data-plus]').disabled = input.valueAsNumber >= Number(input.max);\n        });\n        break;\n      case 'estimate':\n        bind(() => {\n          const sum = all('input:checked').reduce((total, item) => total + Number(item.value), Number(root.dataset.base));\n          output.textContent = sum + ' ' + root.dataset.unit;\n        });\n        break;\n      case 'variants':\n        bind(() => {\n          const choice = find('option:checked');\n          root.style.setProperty('--v-product', choice.dataset.color);\n          output.textContent = choice.dataset.price;\n        });\n        break;\n      case 'coupon':\n        button.onclick = async () => {\n          try {\n            await navigator.clipboard.writeText(input.value);\n            output.textContent = 'Code copied';\n          } catch {\n            input.focus();\n            input.select();\n            output.textContent = 'Code selected. Copy it manually.';\n          }\n        };\n        break;\n      case 'file':\n        bind(() => { output.textContent = input.files[0]?.name || 'No file selected'; });\n        break;\n      case 'number': {\n        let frame;\n        const target = Number(output.dataset.target);\n        function play() {\n          cancelAnimationFrame(frame);\n          const start = performance.now();\n          function tick(now) {\n            const t = reduced.matches ? 1 : Math.min(1, Math.max(0,(now-start)/1000));\n            output.textContent = Math.round(target * (1-(1-t)**3));\n            if (t \u003c 1) frame = requestAnimationFrame(tick);\n          }\n          tick(start);\n        }\n        button.onclick = play;\n        if ('IntersectionObserver' in window) {\n          const watcher = new IntersectionObserver(([entry]) => {\n            if (entry.isIntersecting) { watcher.disconnect(); play(); }\n          });\n          watcher.observe(root);\n        }\n        break;\n      }\n      case 'flip':\n        root.onclick = () => {\n          const flipped = root.getAttribute('aria-pressed') !== 'true';\n          root.setAttribute('aria-pressed',String(flipped));\n          find('[data-front]').setAttribute('aria-hidden',String(flipped));\n          find('[data-back]').setAttribute('aria-hidden',String(!flipped));\n        };\n        break;\n      case 'banner':\n        button.onclick = () => {\n          find('[data-banner]').hidden = true;\n          find('[data-restore]').hidden = false;\n          find('[data-restore]').focus();\n        };\n        find('[data-restore]').onclick = () => {\n          find('[data-restore]').hidden = true;\n          find('[data-banner]').hidden = false;\n          button.focus();\n        };\n        break;\n    }\n  }\n\n  function init(root = document) {\n    for (const node of root.querySelectorAll('[data-v-tabs],[data-v-tilt],[data-v-menu],[data-v-reveal],[data-v-widget]')) {\n      if (initialized.has(node)) continue;\n      initialized.add(node);\n      if (node.hasAttribute('data-v-widget')) widget(node);\n      if (node.hasAttribute('data-v-tabs')) tabs(node);\n      if (node.hasAttribute('data-v-tilt')) tilt(node);\n      if (node.hasAttribute('data-v-menu')) menu(node);\n      if (node.hasAttribute('data-v-reveal')) reveal(node);\n    }\n  }\n  window.Velora = { init, reveal };\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init());\n  else init();\n})();\n","license":"MIT License\n\nCopyright (c) 2026 VELORA UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n","forma":"\u003c!doctype html>\n\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>Forma — Design studio\u003c/title>\n\u003c!--style-->\n\u003cstyle>\nbody{margin:0 auto;padding:3% 6%;background:#c9c4fe;font:18px/1.5 Arial,sans-serif;color:#191926;--v-surface:transparent}\n[data-v-menu]{padding:0} .v-bar strong{font:bold 31px Arial;letter-spacing:-2px}\nsection{padding:60px 0;border-bottom:1px solid #1b173977}\nh1,h2,p{margin:0 0 25px}h1{font-size:clamp(64px,11vw,175px);line-height:.88;letter-spacing:-.085em}\nh2{font-size:38px;letter-spacing:-2px}p{max-width:400px}\n.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center}\n.art{width:100%;aspect-ratio:1;background:repeating-radial-gradient(ellipse at 63% 46%,#17152a 0 4%,transparent 4.2% 6%);border-radius:68% 32% 37% 63%/45% 45% 55% 55%;rotate:-18deg}\n.v-faq{width:100%;max-width:700px;padding:0;box-shadow:none;font-size:21px}\n@media(max-width:600px){.hero{grid-template-columns:1fr}.art{width:65%;margin:36px auto 0}section{padding:45px 0}}\n\u003c/style>\u003c/head>\n\u003cbody>\n\u003cnav data-v-menu aria-label=\"Studio\">\u003cdiv class=\"v-bar\">\u003cstrong>Forma\u003c/strong>\u003cbutton data-v-toggle>Menu\u003c/button>\u003cdiv data-v-links>\u003ca href=\"#services\">Services\u003c/a>\u003ca href=\"#contact\">Contact ↗\u003c/a>\u003c/div>\u003c/div>\u003c/nav>\n\u003cmain>\u003csection class=\"hero\">\u003cdiv>\u003ch1>Shape\u003cbr>what’s\u003cbr>next.\u003c/h1>\u003cp>We design identities and websites for independent businesses.\u003c/p>\u003ca class=\"v-btn\" href=\"#contact\">Work with us \u003cspan>↗\u003c/span>\u003c/a>\u003c/div>\u003cdiv class=\"art\" data-v-tilt aria-hidden=\"true\">\u003c/div>\u003c/section>\n\u003csection id=\"services\" data-v-reveal>\u003ch2>Our services\u003c/h2>\u003cdiv class=\"v-faq\">\u003cdetails>\u003csummary>01 &nbsp; Brand identity\u003c/summary>\u003cp>A visual system with a logo, colors, typography and guidelines for everyday use.\u003c/p>\u003c/details>\u003cdetails>\u003csummary>02 &nbsp; Web design\u003c/summary>\u003cp>Page structure, prototypes and responsive websites tailored to your content.\u003c/p>\u003c/details>\u003c/div>\u003c/section>\n\u003csection id=\"contact\">\u003ch2>Tell us about your project.\u003c/h2>\u003ca class=\"v-btn\" href=\"mailto:studio@example.com\">studio@example.com \u003cspan>↗\u003c/span>\u003c/a>\u003c/section>\u003c/main>\n\u003c!--script-->\u003c/body>\u003c/html>\n","lino":"\u003c!doctype html>\n\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>Lino — Coffee bar\u003c/title>\n\u003c!--style-->\n\u003cstyle>\nbody{margin:0;background:#f9ecd4;color:#4e2319;font:18px/1.5 Arial,sans-serif;--v-accent:#4e2319;--v-surface:#fff8e9;--v-ink:#4e2319}\n[data-v-menu]{background:transparent;padding:16px 6%}.v-bar strong{font:bold italic 38px Georgia;letter-spacing:-3px}\nsection{padding:54px 7%}h1,h2{font:normal clamp(52px,8.5vw,150px)/.95 Georgia;letter-spacing:-.075em;margin:0}\n.hero{background:#fbae56;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:6%}\nsvg{width:100%;color:#512215;rotate:-9deg}h2{font-size:54px;margin-bottom:24px}\n[data-v-tabs]{width:min(700px,100%);margin-top:24px}p{max-width:380px;margin:18px 0 28px}\ndl{display:grid;grid-template-columns:1fr auto;gap:18px;margin:10px 0}dd{font-weight:bold}\n#visit{background:#4e2319;color:#f9ecd4}#visit a{color:inherit}\n@media(max-width:560px){.hero{display:block}svg{display:block;width:70%;margin:30px auto 0}}\n\u003c/style>\u003c/head>\n\u003cbody>\n\u003cnav data-v-menu aria-label=\"Cafe\">\u003cdiv class=\"v-bar\">\u003cstrong>Lino.\u003c/strong>\u003cbutton data-v-toggle>Menu\u003c/button>\u003cdiv data-v-links>\u003ca href=\"#menu\">Our menu\u003c/a>\u003ca href=\"#visit\">Visit us ↗\u003c/a>\u003c/div>\u003c/div>\u003c/nav>\n\u003cmain>\u003csection class=\"hero\">\u003cdiv>\u003ch1>Slow coffee.\u003cbr>\u003ci>Warm buns.\u003c/i>\u003c/h1>\u003cp>Small batch roasts and pastries made fresh each morning in Tychy.\u003c/p>\u003ca class=\"v-btn\" href=\"#menu\">See menu \u003cspan>↓\u003c/span>\u003c/a>\u003c/div>\n\u003csvg viewBox=\"0 0 400 400\" aria-hidden=\"true\">\u003ccircle cx=\"200\" cy=\"200\" r=\"196\" fill=\"#ffdfaa\"/>\u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"12\" stroke-linecap=\"round\">\u003cpath d=\"M265 170C370 121 357 270 273 252M85 310H311\"/>\u003cpath d=\"M139 119q-25-24-1-56m45 55q-25-24-1-56m45 55q-25-24-1-56\"/>\u003c/g>\u003cpath fill=\"currentColor\" d=\"M71 145H292Q296 299 181 298T71 145\"/>\u003cpath stroke=\"#ffdfaa\" fill=\"none\" stroke-width=\"9\" stroke-linecap=\"round\" d=\"M111 179q0 52 41 74\"/>\u003c/svg>\u003c/section>\n\u003csection id=\"menu\">\u003ch2>Our menu\u003c/h2>\u003cdiv data-v-tabs>\u003cdiv role=\"tablist\" aria-label=\"Menu category\">\u003cbutton>Coffee\u003c/button>\u003cbutton>Bakery\u003c/button>\u003c/div>\n\u003cdiv data-v-panel>\u003cdl>\u003cdt>Espresso\u003c/dt>\u003cdd>9 zł\u003c/dd>\u003cdt>Flat white\u003c/dt>\u003cdd>16 zł\u003c/dd>\u003cdt>Batch brew\u003c/dt>\u003cdd>14 zł\u003c/dd>\u003c/dl>\u003c/div>\n\u003cdiv data-v-panel>\u003cdl>\u003cdt>Cardamom bun\u003c/dt>\u003cdd>14 zł\u003c/dd>\u003cdt>Almond croissant\u003c/dt>\u003cdd>17 zł\u003c/dd>\u003c/dl>\u003c/div>\u003c/div>\u003c/section>\n\u003csection id=\"visit\">\u003ch2>Come by.\u003c/h2>\u003cp>Tychy, Poland\u003cbr>Tuesday – Sunday · 8 am – 5 pm\u003c/p>\u003ca href=\"mailto:lino@example.com\">lino@example.com ↗\u003c/a>\u003c/section>\u003c/main>\n\u003c!--script-->\u003c/body>\u003c/html>\n"};</script>
 <script>// Draw projected cross sections along a trefoil, a wave and a twisted ring.
 (() => {
   const canvas = document.querySelector('canvas');
@@ -428,7 +743,7 @@ dialog:has(.live) {width:min(1120px,96%)}
   ['Arrow button','Elements','fly','Hover or focus the link. Change the destination to your contact page.',
    '<a class="v-btn" href="#contact">Start a project <span aria-hidden="true">↗</span></a>'],
   ['Tilt card','Motion','pass','Move a pointer across the pass. On touch screens the card remains still.',
-   '<div class="v-pass" data-v-tilt>\n  <strong>Velora®</strong>\n  <small>MEMBER &nbsp; / &nbsp; 0028</small>\n</div>'],
+   '<div class="v-pass" data-v-tilt>\n  <strong>Velora</strong>\n  <small>MEMBER &nbsp; / &nbsp; 0028</small>\n</div>'],
   ['Segmented tabs','Elements','tabs','Click a plan or use the arrow, Home and End keys. Keep the buttons and panels in the same order.',
    `<div data-v-tabs>
   <div role="tablist" aria-label="Billing period">
@@ -466,15 +781,191 @@ dialog:has(.live) {width:min(1120px,96%)}
   <strong>€180</strong>
   <p>90 minutes · 12 edited photos</p>
   <a class="v-btn" href="#booking">Book a session <span aria-hidden="true">↗</span></a>
-</article>`]
+</article>`],
+  ["Before & after","Motion","compare","Drag the slider or use arrow keys to compare two views. Replace the landscape layers with images of equal size and add meaningful descriptions.",
+   `<div class="v-compare" data-v-widget="compare">
+  <div class="v-scene" aria-hidden="true"></div>
+  <div class="v-scene v-before" aria-hidden="true"></div>
+  <span>Before</span><span>After</span>
+  <input type="range" min="0" max="100" value="44" aria-label="Compare monochrome and color landscapes">
+</div>`],
+  ["Review carousel","Blocks","slides","Move through sample quotes at your own pace. Publish only verified reviews with permission.",
+   `<section class="v-box" data-v-widget="slides" aria-label="Sample reviews">
+  <div aria-live="polite">
+    <blockquote>“We updated the menu before the first coffee was served.”<cite>Sample · Café</cite></blockquote>
+    <blockquote>“It’s easy to browse our work on a phone.”<cite>Sample · Studio</cite></blockquote>
+    <blockquote>“The booking link is finally easy to find.”<cite>Sample · Salon</cite></blockquote>
+  </div>
+  <div class="v-line">
+    <button type="button" class="v-icon" data-prev aria-label="Previous review">←</button>
+    <output></output>
+    <button type="button" class="v-icon" data-next aria-label="Next review">→</button>
+  </div>
+</section>`],
+  ["Modal dialog","Elements","dialog","Open the dialog and close it with Escape or the button. The browser manages focus.",
+   `<div data-v-widget="dialog">
+  <button type="button" class="v-btn">View details <span aria-hidden="true">↗</span></button>
+  <dialog class="v-box" aria-label="Delivery details">
+    <strong>Delivery details</strong>
+    <p>Local delivery takes 2–3 working days.</p>
+    <button type="button" class="v-btn" data-close>Got it</button>
+  </dialog>
+</div>`],
+  ["Toast notification","Elements","toast","Use a short, nonessential status message. It clears after 3.2 seconds.",
+   `<div data-v-widget="toast">
+  <button type="button" class="v-btn" data-message="Thanks for trying Velora UI!">Show toast</button>
+  <output role="status"></output>
+</div>`],
+  ["Launch checklist","Blocks","checklist","Check off tasks to update the progress bar. State lasts until the page reloads.",
+   `<div class="v-box" data-v-widget="checklist">
+  <strong>Ready to launch?</strong>
+  <progress aria-label="Tasks completed"></progress>
+  <label><input type="checkbox" checked> Review copy</label>
+  <label><input type="checkbox"> Test the form</label>
+  <label><input type="checkbox"> Check mobile layout</label>
+  <output></output>
+</div>`],
+  ["Budget slider","Forms","range","Use the arrow keys to adjust the amount. Change the range, step and unit in the markup.",
+   `<div class="v-box" data-v-widget="range" data-unit="zł">
+  <label>Project budget
+    <input type="range" name="budget" min="500" max="5000" step="100" value="2200">
+  </label>
+  <output></output>
+</div>`],
+  ["Character counter","Forms","counter","The count uses UTF-16 code units to match the browser’s maxlength constraint.",
+   `<div class="v-box" data-v-widget="counter">
+  <label>Project brief
+    <textarea name="brief" rows="3" maxlength="240" placeholder="What are you building?"></textarea>
+  </label>
+  <output aria-live="off"></output>
+</div>`],
+  ["Preference switch","Forms","switch","A native checkbox with switch semantics. Use Space to toggle it. Connect it to your settings form to save the preference.",
+   `<label class="v-box v-line v-switch">
+  Email updates
+  <input type="checkbox" name="updates" role="switch" checked>
+</label>`],
+  ["Password visibility","Forms","password","Use dummy text in the demo. This control only changes how the field is displayed.",
+   `<div class="v-box" data-v-widget="password">
+  <label>Password
+    <input name="password" type="password" autocomplete="new-password" placeholder="Sample text only">
+  </label>
+  <button type="button" class="v-icon">Show</button>
+</div>`],
+  ["Searchable list","Elements","filter","Type to filter a local list. This component sends no requests.",
+   `<div class="v-box" data-v-widget="filter">
+  <input type="search" aria-label="Search services" placeholder="Search services">
+  <ul><li>Brand identity</li><li>Web design</li><li>Web development</li></ul>
+  <output></output>
+</div>`],
+  ["Quantity stepper","Commerce","quantity","Adjust quantity from 1 to 12. The buttons use the native min, max and step attributes.",
+   `<div class="v-box v-line" data-v-widget="quantity">
+  <button type="button" class="v-icon" data-minus aria-label="Remove one">−</button>
+  <input type="number" aria-label="Quantity" name="quantity" min="1" max="12" value="1" required>
+  <button type="button" class="v-icon" data-plus aria-label="Add one">+</button>
+</div>`],
+  ["Service estimator","Commerce","estimate","Set a base price and add whole-number extras. This is a local estimate. Recalculate prices on the server for any actual order.",
+   `<div class="v-box" data-v-widget="estimate" data-base="799" data-unit="zł">
+  <strong>One-page website</strong>
+  <label><input type="checkbox" value="200" name="extras"> Extra language · +200 zł</label>
+  <label><input type="checkbox" value="150" name="extras"> Photo gallery · +150 zł</label>
+  <div class="v-line">Estimate <output></output></div>
+</div>`],
+  ["Product variants","Commerce","variants","Choose a finish to see the artwork and price change. Replace the example options with your own product data.",
+   `<div class="v-box" data-v-widget="variants">
+  <div class="v-mug" aria-hidden="true"></div>
+  <div class="v-line"><strong>Everyday mug</strong><output></output></div>
+  <select name="finish" aria-label="Mug finish">
+    <option data-color="#e17348" data-price="59 zł">Terracotta</option>
+    <option data-color="#466850" data-price="65 zł">Pine</option>
+    <option data-color="#5356aa" data-price="69 zł">Iris</option>
+  </select>
+</div>`],
+  ["Star rating","Forms","rating","Pick a rating with the pointer or arrow keys. Give each rating group a different name when reusing it in one form.",
+   `<fieldset class="v-box v-rating">
+  <legend>Rate your visit</legend>
+  <div class="v-line">
+    <label><input type="radio" name="rating" value="1" aria-label="1 of 5"><span aria-hidden="true">★</span></label>
+    <label><input type="radio" name="rating" value="2" aria-label="2 of 5"><span aria-hidden="true">★</span></label>
+    <label><input type="radio" name="rating" value="3" aria-label="3 of 5"><span aria-hidden="true">★</span></label>
+    <label><input type="radio" name="rating" value="4" aria-label="4 of 5"><span aria-hidden="true">★</span></label>
+    <label><input type="radio" name="rating" value="5" aria-label="5 of 5"><span aria-hidden="true">★</span></label>
+  </div>
+</fieldset>`],
+  ["Copy coupon","Commerce","coupon","Copy the sample code or select it manually if clipboard access is unavailable.",
+   `<div class="v-box" data-v-widget="coupon">
+  <strong>Welcome offer</strong>
+  <div class="v-line">
+    <input aria-label="Example coupon" value="HELLO10" readonly>
+    <button type="button" class="v-btn">Copy</button>
+  </div>
+  <output></output>
+</div>`],
+  ["Breadcrumbs","Elements","crumbs","Replace the example paths with links to the parent pages. The last item marks the current page.",
+   `<nav aria-label="Breadcrumb" class="v-box v-crumbs">
+  <ol>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#homeware">Homeware</a></li>
+    <li aria-current="page">Mugs</li>
+  </ol>
+</nav>`],
+  ["Order timeline","Commerce","timeline","Move aria-current to the active step as your backend updates the order.",
+   `<ol class="v-box v-timeline" aria-label="Order progress">
+  <li>Order placed</li>
+  <li aria-current="step">In the kitchen</li>
+  <li>Ready for pickup</li>
+</ol>`],
+  ["File picker","Forms","file","Displays the chosen filename locally. Add upload handling and validate files on your server before accepting files.",
+   `<label class="v-box v-file" data-v-widget="file">
+  <b aria-hidden="true">↑</b>
+  Choose a project file
+  <input type="file" name="attachment" aria-label="Project file">
+  <output></output>
+</label>`],
+  ["Count up","Motion","number","A whole number animates once in view. Set the same value in data-target and the fallback text.",
+   `<div class="v-box" data-v-widget="number">
+  <output data-target="128" aria-live="off">128</output>
+  <span>Frames</span>
+  <button type="button" class="v-icon">↻ Replay</button>
+</div>`],
+  ["Flip card","Motion","flip","Activate with a click, Enter or Space. The reverse side contains text only.",
+   `<button type="button" data-v-widget="flip" aria-pressed="false">
+  <span data-front>Studio hours <small>Flip card ↗</small></span>
+  <span data-back aria-hidden="true">Mon – Fri <small>09:00 – 17:00</small></span>
+</button>`],
+  ["Dismissible banner","Blocks","banner","Dismiss or restore an announcement. This example keeps its state in the page only.",
+   `<div data-v-widget="banner">
+  <div class="v-box v-line" data-banner>
+    <span>Free delivery over 150 zł</span>
+    <button type="button" class="v-icon" aria-label="Dismiss announcement">×</button>
+  </div>
+  <button type="button" data-restore class="v-btn" hidden>Restore banner</button>
+</div>`],
+  ["Appointment slots","Forms","slots","Select an available time. This input does not reserve appointments. Check availability again on the server.",
+   `<fieldset class="v-box v-slots">
+  <legend>Choose a time</legend>
+  <div>
+    <label><input type="radio" name="slot" value="09:00"><span>09:00</span></label>
+    <label><input type="radio" name="slot" value="10:30" disabled><span>10:30</span></label>
+    <label><input type="radio" name="slot" value="12:00" checked><span>12:00</span></label>
+    <label><input type="radio" name="slot" value="13:30"><span>13:30</span></label>
+    <label><input type="radio" name="slot" value="15:00"><span>15:00</span></label>
+    <label><input type="radio" name="slot" value="16:30"><span>16:30</span></label>
+  </div>
+</fieldset>`]
 ];
 const $ = selector => document.querySelector(selector);
-const dialog = $('dialog'), inside = $('#inside'), tools = $('#tools');
+const dialog = $('#catalog-dialog'), inside = $('#inside'), tools = $('#tools');
 const head = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">';
 const style = '<style>/*\n'+bundle.license+'*/\n'+bundle.css+'</style>';
+const palettes = [
+  ['Ink','#191919'],['Indigo','#4937aa'],['Pine','#166248'],['Brick','#ae341c'],['Berry','#982952']
+];
+let choice = 0;
+const theme = () => choice ? ':root { --v-accent: '+palettes[choice][1]+'; --v-on-accent: white; }' : '';
+const themed = markup => (choice ? '<style>'+theme()+'</style>\n' : '')+markup;
 const script = '<script>'+bundle.js+'<\/script>';
 function standalone(item) {
-  return head+'<title>'+item[0]+'</title>'+style+'<style>body{display:grid;place-items:center;min-height:100svh;margin:0;padding:16px;box-sizing:border-box;background:#f4f3ef}</style></head>\n<body>\n'+item[4]+'\n'+script+'\n</body></html>';
+  return head+'<title>'+item[0]+'</title>'+style+'<style>body{display:grid;place-items:center;min-height:100svh;margin:0;padding:16px;box-sizing:border-box;background:#f4f3ef}</style></head>\n<body>\n'+themed(item[4])+'\n'+script+'\n</body></html>';
 }
 function action(label,fn,cls='outline') {
   const button = document.createElement('button');
@@ -551,6 +1042,22 @@ function notify(msg) {
   clearTimeout(timer);
   timer=setTimeout(()=>$('#notice').textContent='',2700);
 }
+const swatches=$('#palette');
+function choose(index) {
+  choice=index;
+  const cards=$('#cards');
+  cards.style.setProperty('--v-accent',palettes[index][1]);
+  cards.style.setProperty('--v-on-accent','white');
+  Array.from(swatches.children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
+}
+palettes.forEach(([name,color],index)=>{
+  const swatch=action('',()=>choose(index),'swatch');
+  swatch.style.setProperty('--swatch',color);
+  swatch.title=name;
+  swatch.setAttribute('aria-label',name+' accent');
+  swatches.append(swatch);
+});
+choose(0);
 for (const item of examples) {
   const [name,category,key,tip,markup]=item;
   const card=document.createElement('article');
@@ -562,15 +1069,20 @@ for (const item of examples) {
     notify('Demo link · '+a.getAttribute('href'));
   });
   if(key==='reveal') box.append(action('↻ Replay',()=>Velora.reveal(box.firstElementChild),'replay'));
+  card.id='ui-'+key;
   card.dataset.category=category;
+  const anchor=document.createElement('a');
+  anchor.href='#'+card.id;
+  anchor.textContent=name;
   card.append(box,caption(name,'</> Code',()=>{
-    modal(name,tip+' Snippets use velora.css and velora.js.',markup);
+    modal(name,tip+' Snippets use velora.css and velora.js.',themed(markup));
     tools.append(action('Download HTML',()=>download(key+'.html',standalone(item))),action('Setup',docs));
   }));
+  card.querySelector('h3').replaceChildren(anchor);
   $('#cards').append(card);
 }
 Velora.init();
-const search=$('.search input'), filters=[...document.querySelectorAll('.filters button')];
+const search=$('.search input'), filters=[...document.querySelectorAll('.filters > div:first-child button')];
 function filter() {
   const category=filters.find(b=>b.getAttribute('aria-pressed')==='true').textContent;
   let count=0;
@@ -594,7 +1106,15 @@ document.addEventListener('keydown',e=>{
     search.focus();
   }
 });
+function showLinkedCard() {
+  const target=document.getElementById(location.hash.slice(1));
+  if(!target || target.parentElement!==$('#cards')) return;
+  if(target.hidden) {search.value='';filters[0].click();}
+  target.scrollIntoView({block:'center',behavior:'instant'});
+}
 filter();
+window.addEventListener('hashchange',showLinkedCard);
+if(location.hash.startsWith('#ui-')) requestAnimationFrame(showLinkedCard);
 for(const [key,name] of [['forma','Forma · Design studio'],['lino','Lino · Coffee bar']]) {
   const content=bundle[key].replace('<!--style-->',style).replace('<!--script-->',script);
   function frame(live) {

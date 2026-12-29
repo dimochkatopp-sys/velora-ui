@@ -1,10 +1,14 @@
-# Velora UI
+# Velora UI · 0.2.0
+
+**[Explore 30 components](https://dimochkatopp-sys.github.io/velora-ui/)** · [Try two templates](https://dimochkatopp-sys.github.io/velora-ui/#templates) · [Run browser tests](https://dimochkatopp-sys.github.io/velora-ui/tests/browser.html)
 
 A small library of interactive components for static websites. Start with one HTML file, try the examples offline and export only the pages you need. The components use plain HTML, CSS and JavaScript with no runtime dependencies.
 
 **[Download the project](https://github.com/dimochkatopp-sys/velora-ui/archive/refs/heads/main.zip)** · [Source files](lib) · [Business templates](templates) · [Contributing](CONTRIBUTING.md)
 
 ## Try the catalog
+
+Choose **Forms** for inputs, the time picker and the rating control. Choose **Commerce** for quantity, price, variant, coupon and order examples. Select one of five swatches to preview an accent. For a custom accent, the snippet includes a page-wide CSS rule. Scope it to a wrapper if you need more than one theme. Click a component title to get a direct link.
 
 Unzip the project and open `index.html` in a modern browser. Press **/** to search. Select **Code** to copy a snippet or **Download HTML** to save a self-contained example. Under **Templates**, open a preview to download an entire landing page. No server, account or package installation is needed for the catalog.
 
@@ -38,8 +42,44 @@ The script generates IDs and connects the tabs to their panels. Each button need
 | Responsive menu | `data-v-menu` | Compact at 430px of container content width or less, Escape closes |
 | Contact form | `.v-form` | Local validation and demo confirmation |
 | Pricing card | `.v-price` | Offer with a link to a booking flow |
+| Before & after | `data-v-widget="compare"` | Move the divider with a pointer or arrow keys |
+| Review carousel | `data-v-widget="slides"` | Step through sample quotes in either direction |
+| Modal dialog | `data-v-widget="dialog"` | Native modal with focus handling |
+| Toast notification | `data-v-widget="toast"` | Temporary status using the button's data-message |
+| Launch checklist | `data-v-widget="checklist"` | Progress tracks checked items |
+| Budget slider | `data-v-widget="range"` | Live amount with configurable units |
+| Character counter | `data-v-widget="counter"` | Live length relative to maxlength |
+| Preference switch | `.v-switch` | Native checkbox styled as a switch |
+| Password visibility | `data-v-widget="password"` | Show or conceal field contents locally |
+| Searchable list | `data-v-widget="filter"` | Filter local rows by text |
+| Quantity stepper | `data-v-widget="quantity"` | Increment or decrement within input limits |
+| Service estimator | `data-v-widget="estimate"` | Base price plus selected options |
+| Product variants | `data-v-widget="variants"` | Update the finish and displayed price together |
+| Star rating | `.v-rating` | Five native radio buttons |
+| Copy coupon | `data-v-widget="coupon"` | Copy to clipboard or select the code manually |
+| Breadcrumbs | `.v-crumbs` | Hierarchical links and current page |
+| Order timeline | `.v-timeline` | Highlight the step marked aria-current |
+| File picker | `.v-file` with `data-v-widget="file"` | Show the selected file name locally |
+| Count up | `data-v-widget="number"` | Animate a whole number on entry with replay |
+| Flip card | `data-v-widget="flip"` | Toggle two sides with a button |
+| Dismissible banner | `data-v-widget="banner"` | Hide or restore an announcement |
+| Appointment slots | `.v-slots` | Single selection with unavailable times disabled |
 
 For dynamically inserted components, call `Velora.init(container)` on their parent. Repeating initialization skips existing nodes. To replay a reveal, call `Velora.reveal(element)` on an element with `data-v-reveal`. Motion respects the system reduced-motion setting.
+
+## Adapt an example
+
+Try the [service estimator](https://dimochkatopp-sys.github.io/velora-ui/#ui-estimate). The base and extras use whole units. Changing the currency label does not convert the prices.
+
+```html
+<div class="v-box" data-v-widget="estimate" data-base="799" data-unit="zł">
+  <strong>Website</strong>
+  <label><input type="checkbox" value="200"> Extra language</label>
+  <div class="v-line">Estimate <output></output></div>
+</div>
+```
+
+Keep the child controls when adapting snippets. For several ratings or slot pickers in one form, use different radio names for each group. The [time picker](https://dimochkatopp-sys.github.io/velora-ui/#ui-slots) and [file picker](https://dimochkatopp-sys.github.io/velora-ui/#ui-file) only update local input state. Verify availability, file contents and final order totals on your own server. Use placeholder data in demos.
 
 ## Customize a section
 
