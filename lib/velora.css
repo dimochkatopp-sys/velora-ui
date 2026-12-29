@@ -1,0 +1,73 @@
+/*! Velora UI 0.1.0 | MIT | Copyright 2026 VELORA UI contributors */
+:where(.v-btn,.v-pass,.v-faq,.v-form,.v-price,[data-v-tabs],[data-v-menu],.v-reveal) {
+  font: 500 15px/1.45 system-ui,sans-serif;
+  color:var(--v-ink,#191919);
+  box-sizing:border-box;
+}
+:where(.v-form,.v-faq,[data-v-tabs],[data-v-menu],.v-price) * {box-sizing:border-box}
+:where(.v-btn,.v-form input,.v-form textarea,.v-faq summary,[data-v-tabs] button,[data-v-menu] :is(button,a)):focus-visible {
+  outline:3px solid #2966fd; outline-offset:4px;
+}
+.v-btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:1.6em;
+  background:var(--v-accent,#191919); color:var(--v-on-accent,white);
+  min-height:46px; padding:13px 23px; border:0; border-radius:50px;
+  cursor:pointer; font-weight:600; text-decoration:none; transition:transform .24s;
+}
+.v-btn span {font:normal 1.4em/1 Arial; transition:transform .25s}
+.v-btn:hover {transform:translateY(-3px)}
+.v-btn:hover span {transform:translate(3px,-3px)}
+.v-btn:active {transform:scale(.97)}
+[data-v-tilt] {
+  transition:transform .18s ease-out;
+  transform:perspective(750px) rotateX(var(--v-rx,0deg)) rotateY(var(--v-ry,0deg));
+}
+.v-pass {
+  position:relative; isolation:isolate; overflow:hidden; width:min(255px,100%); aspect-ratio:1.7;
+  padding:18px 20px; border:1px solid #ffffff50; border-radius:16px; color:white;
+  display:flex; flex-direction:column; justify-content:space-between;
+  background:radial-gradient(ellipse at 92% 10%,#9285ff,transparent 58%),linear-gradient(120deg,#15151a,#4c477a);
+  box-shadow:0 16px 30px #0005;
+}
+.v-pass::after {
+  content:""; position:absolute; inset:-30% -36% -75% 23%; z-index:-1;
+  background:repeating-radial-gradient(ellipse at center,transparent 0 5px,#faf6ffac 6px,transparent 7px);
+  transform:rotate(-42deg) scaleX(.55);
+}
+.v-pass strong {font-size:23px; letter-spacing:-1px}
+.v-pass small {font:11px monospace;letter-spacing:1px}
+[data-v-tabs],.v-faq,.v-form,.v-price {
+  background:var(--v-surface,white); width:min(100%,360px); border-radius:var(--v-radius,18px);
+  padding:20px; box-shadow:0 4px 14px #0000000a;
+}
+[data-v-tabs] [role=tablist] {display:flex; padding:4px; background:#eeefed; border-radius:50px}
+[data-v-tabs] button,[data-v-toggle] {padding:9px 12px; font:inherit; border:0; border-radius:50px; color:inherit; background:none; cursor:pointer; flex:1}
+[data-v-tabs] button[aria-selected=true] {background:var(--v-accent,#191919);color:var(--v-on-accent,white)}
+[data-v-panel] {padding:18px 4px 0}
+[data-v-panel] strong,.v-price strong {display:block; font-size:30px; letter-spacing:-1.5px}
+.v-faq summary {cursor:pointer; padding:13px 0; list-style:none; display:flex; justify-content:space-between;gap:12px}
+.v-faq summary::-webkit-details-marker {display:none}
+.v-faq summary::after {content:"+"}
+.v-faq details[open] summary::after {content:"−"}
+.v-faq details+details {border-top:1px solid #8884}
+.v-faq p,.v-price p {margin:0 0 16px; font-size:14px; font-weight:400}
+.v-form label {display:block; margin-bottom:13px}
+.v-form :is(input,textarea) {width:100%; display:block; font:inherit; padding:10px; margin-top:5px; background:white; color:#191919; border:1px solid #999; border-radius:8px; resize:vertical}
+.v-form .v-btn,.v-price .v-btn {width:100%}
+[data-v-menu] {container-type:inline-size; width:100%; padding:16px; border-radius:var(--v-radius,16px); background:var(--v-surface,white)}
+.v-bar,[data-v-links] {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px}
+[data-v-menu] a {text-decoration:none; color:inherit}
+[data-v-menu] a:hover {text-decoration:underline}
+[data-v-toggle] {display:none; background:#eee; color:#181818; flex:none}
+@container (max-width: 430px) {
+  .v-ready [data-v-toggle] {display:block}
+  .v-ready [data-v-links] {width:100%; flex-direction:column; align-items:start}
+  .v-ready:not(.v-open) [data-v-links] {display:none}
+}
+[data-v-reveal] {transition:opacity .55s,translate .6s cubic-bezier(.15,.7,.25,1)}
+[data-v-reveal].v-waiting {opacity:0; translate:0 22px; transition:none}
+[data-v-reveal]:focus-within {opacity:1; translate:none}
+.v-reveal {font-size:clamp(28px,3vw,44px); font-weight:650; letter-spacing:-.06em; line-height:1.04}
+@media (prefers-reduced-motion: reduce) {
+  .v-btn,.v-btn span,[data-v-tilt],[data-v-reveal] {transition:none!important; transform:none!important; opacity:1!important; translate:none!important}
+}

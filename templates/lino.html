@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lino — Coffee bar</title>
+<link rel="stylesheet" href="../lib/velora.css">
+<style>
+body{margin:0;background:#f9ecd4;color:#4e2319;font:18px/1.5 Arial,sans-serif;--v-accent:#4e2319;--v-surface:#fff8e9;--v-ink:#4e2319}
+[data-v-menu]{background:transparent;padding:16px 6%}.v-bar strong{font:bold italic 38px Georgia;letter-spacing:-3px}
+section{padding:54px 7%}h1,h2{font:normal clamp(52px,8.5vw,150px)/.95 Georgia;letter-spacing:-.075em;margin:0}
+.hero{background:#fbae56;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:6%}
+svg{width:100%;color:#512215;rotate:-9deg}h2{font-size:54px;margin-bottom:24px}
+[data-v-tabs]{width:min(700px,100%);margin-top:24px}p{max-width:380px;margin:18px 0 28px}
+dl{display:grid;grid-template-columns:1fr auto;gap:18px;margin:10px 0}dd{font-weight:bold}
+#visit{background:#4e2319;color:#f9ecd4}#visit a{color:inherit}
+@media(max-width:560px){.hero{display:block}svg{display:block;width:70%;margin:30px auto 0}}
+</style></head>
+<body>
+<nav data-v-menu aria-label="Cafe"><div class="v-bar"><strong>Lino.</strong><button data-v-toggle>Menu</button><div data-v-links><a href="#menu">Our menu</a><a href="#visit">Visit us ↗</a></div></div></nav>
+<main><section class="hero"><div><h1>Slow coffee.<br><i>Warm buns.</i></h1><p>Small batch roasts and pastries made fresh each morning in Tychy.</p><a class="v-btn" href="#menu">See menu <span>↓</span></a></div>
+<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="196" fill="#ffdfaa"/><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"><path d="M265 170C370 121 357 270 273 252M85 310H311"/><path d="M139 119q-25-24-1-56m45 55q-25-24-1-56m45 55q-25-24-1-56"/></g><path fill="currentColor" d="M71 145H292Q296 299 181 298T71 145"/><path stroke="#ffdfaa" fill="none" stroke-width="9" stroke-linecap="round" d="M111 179q0 52 41 74"/></svg></section>
+<section id="menu"><h2>Our menu</h2><div data-v-tabs><div role="tablist" aria-label="Menu category"><button>Coffee</button><button>Bakery</button></div>
+<div data-v-panel><dl><dt>Espresso</dt><dd>9 zł</dd><dt>Flat white</dt><dd>16 zł</dd><dt>Batch brew</dt><dd>14 zł</dd></dl></div>
+<div data-v-panel><dl><dt>Cardamom bun</dt><dd>14 zł</dd><dt>Almond croissant</dt><dd>17 zł</dd></dl></div></div></section>
+<section id="visit"><h2>Come by.</h2><p>Tychy, Poland<br>Tuesday – Sunday · 8 am – 5 pm</p><a href="mailto:lino@example.com">lino@example.com ↗</a></section></main>
+<script src="../lib/velora.js"></script></body></html>

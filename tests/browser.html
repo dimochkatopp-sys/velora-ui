@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Velora UI tests</title>
+<style>body{font:16px system-ui} iframe{display:block;border:0;height:700px} .fail{color:#b32}</style></head>
+<body><h1>Velora UI browser tests</h1><p role="status">Running…</p><ol></ol>
+<script>
+const summary = document.querySelector('p');
+let total=0, failed=0;
+function check(name, valid) {
+  total++;
+  if(!valid) failed++;
+  const item=document.createElement('li');
+  item.textContent=(valid?'PASS ':'FAIL ')+name;
+  if (!valid) item.className='fail';
+  document.querySelector('ol').append(item);
+}
+const next = () => new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+async function run() {
+  const iframe=document.createElement('iframe');
+  const ready=new Promise(resolve=>iframe.onload=resolve);
+  iframe.src='../index.html';
+  // srcdoc also works when the suite and demo are opened as a single file.
+  document.body.append(iframe);
+  await ready;
+  const win=iframe.contentWindow, doc=win.document;
+  const q=selector=>doc.querySelector(selector);
+  const items=selector=>[...doc.querySelectorAll(selector)];
+  check('Catalog contains eight components',items('#cards > article').length===8);
+  check('Two template previews',items('#layouts iframe').length===2);
+  for(const width of [320,390,768,1024,1440]) {
+    iframe.width=width;
+    await next();
+    check('No horizontal overflow at '+width,doc.documentElement.scrollWidth<=width);
+    check('Card content fits at '+width,items('.preview').every(el=>el.scrollWidth<=el.clientWidth+1));
+  }
+  iframe.width=390;
+  await next();
+  const tabs=items('[role=tab]');
+  tabs[0].dispatchEvent(new win.KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}));
+  check('Wrap from first to last tab',tabs[1].getAttribute('aria-selected')==='true' && q('[data-v-panel]').hidden);
+  tabs[1].dispatchEvent(new win.KeyboardEvent('keydown',{key:'Home',bubbles:true}));
+  check('Home returns to first tab',!q('[data-v-panel]').hidden && tabs[0].tabIndex===0);
+  win.Velora.init();
+  const toggle=q('[data-v-toggle]');
+  toggle.click();
+  check('Menu opens after reinitialization',toggle.getAttribute('aria-expanded')==='true' && q('[data-v-links]').offsetWidth>0);
+  toggle.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  check('Escape closes the menu',toggle.getAttribute('aria-expanded')==='false' && !q('[data-v-links]').offsetWidth);
+  items('.filters button')[2].click();
+  check('Motion filter',items('#cards > article:not([hidden])').length===2);
+  q('input[type=search]').value='xyz';
+  q('input[type=search]').dispatchEvent(new win.Event('input'));
+  check('Empty state',!q('.empty').hidden);
+  q('#reset').click();
+  check('Reset restores catalog',items('#cards > article:not([hidden])').length===8);
+  q('.code').click();
+  check('Dialog shows snippet',q('dialog').open && q('pre').textContent.includes('v-btn'));
+  q('.close').click();
+  check('Dialog closes',!q('dialog').open);
+  q('form').requestSubmit();
+  check('Invalid contact form stays empty',!q('output').textContent);
+  q('form input').value='example@example.com';
+  q('textarea').value='Hello';
+  q('form').requestSubmit();
+  check('Valid contact shows local confirmation',q('output').textContent.includes('Nothing was sent'));
+  for(const frame of items('#layouts iframe')) {
+    check('Embedded styles in '+frame.title,frame.srcdoc.includes('MIT License') && !frame.srcdoc.includes('../lib/'));
+  }
+  iframe.remove();
+  summary.textContent=(total-failed)+' / '+total+' passed';
+  document.title=summary.textContent;
+}
+run().catch(error=>{summary.textContent='Tests stopped. Serve the repository over HTTP. '+error.message;});
+</script></body></html>

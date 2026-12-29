@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velora UI — Interactive components for the web</title>
+<meta name="description" content="Explore and download motion effects, interface components and business templates for plain HTML.">
+<style>/*! Velora UI 0.1.0 | MIT | Copyright 2026 VELORA UI contributors */
+:where(.v-btn,.v-pass,.v-faq,.v-form,.v-price,[data-v-tabs],[data-v-menu],.v-reveal) {
+  font: 500 15px/1.45 system-ui,sans-serif;
+  color:var(--v-ink,#191919);
+  box-sizing:border-box;
+}
+:where(.v-form,.v-faq,[data-v-tabs],[data-v-menu],.v-price) * {box-sizing:border-box}
+:where(.v-btn,.v-form input,.v-form textarea,.v-faq summary,[data-v-tabs] button,[data-v-menu] :is(button,a)):focus-visible {
+  outline:3px solid #2966fd; outline-offset:4px;
+}
+.v-btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:1.6em;
+  background:var(--v-accent,#191919); color:var(--v-on-accent,white);
+  min-height:46px; padding:13px 23px; border:0; border-radius:50px;
+  cursor:pointer; font-weight:600; text-decoration:none; transition:transform .24s;
+}
+.v-btn span {font:normal 1.4em/1 Arial; transition:transform .25s}
+.v-btn:hover {transform:translateY(-3px)}
+.v-btn:hover span {transform:translate(3px,-3px)}
+.v-btn:active {transform:scale(.97)}
+[data-v-tilt] {
+  transition:transform .18s ease-out;
+  transform:perspective(750px) rotateX(var(--v-rx,0deg)) rotateY(var(--v-ry,0deg));
+}
+.v-pass {
+  position:relative; isolation:isolate; overflow:hidden; width:min(255px,100%); aspect-ratio:1.7;
+  padding:18px 20px; border:1px solid #ffffff50; border-radius:16px; color:white;
+  display:flex; flex-direction:column; justify-content:space-between;
+  background:radial-gradient(ellipse at 92% 10%,#9285ff,transparent 58%),linear-gradient(120deg,#15151a,#4c477a);
+  box-shadow:0 16px 30px #0005;
+}
+.v-pass::after {
+  content:""; position:absolute; inset:-30% -36% -75% 23%; z-index:-1;
+  background:repeating-radial-gradient(ellipse at center,transparent 0 5px,#faf6ffac 6px,transparent 7px);
+  transform:rotate(-42deg) scaleX(.55);
+}
+.v-pass strong {font-size:23px; letter-spacing:-1px}
+.v-pass small {font:11px monospace;letter-spacing:1px}
+[data-v-tabs],.v-faq,.v-form,.v-price {
+  background:var(--v-surface,white); width:min(100%,360px); border-radius:var(--v-radius,18px);
+  padding:20px; box-shadow:0 4px 14px #0000000a;
+}
+[data-v-tabs] [role=tablist] {display:flex; padding:4px; background:#eeefed; border-radius:50px}
+[data-v-tabs] button,[data-v-toggle] {padding:9px 12px; font:inherit; border:0; border-radius:50px; color:inherit; background:none; cursor:pointer; flex:1}
+[data-v-tabs] button[aria-selected=true] {background:var(--v-accent,#191919);color:var(--v-on-accent,white)}
+[data-v-panel] {padding:18px 4px 0}
+[data-v-panel] strong,.v-price strong {display:block; font-size:30px; letter-spacing:-1.5px}
+.v-faq summary {cursor:pointer; padding:13px 0; list-style:none; display:flex; justify-content:space-between;gap:12px}
+.v-faq summary::-webkit-details-marker {display:none}
+.v-faq summary::after {content:"+"}
+.v-faq details[open] summary::after {content:"−"}
+.v-faq details+details {border-top:1px solid #8884}
+.v-faq p,.v-price p {margin:0 0 16px; font-size:14px; font-weight:400}
+.v-form label {display:block; margin-bottom:13px}
+.v-form :is(input,textarea) {width:100%; display:block; font:inherit; padding:10px; margin-top:5px; background:white; color:#191919; border:1px solid #999; border-radius:8px; resize:vertical}
+.v-form .v-btn,.v-price .v-btn {width:100%}
+[data-v-menu] {container-type:inline-size; width:100%; padding:16px; border-radius:var(--v-radius,16px); background:var(--v-surface,white)}
+.v-bar,[data-v-links] {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px}
+[data-v-menu] a {text-decoration:none; color:inherit}
+[data-v-menu] a:hover {text-decoration:underline}
+[data-v-toggle] {display:none; background:#eee; color:#181818; flex:none}
+@container (max-width: 430px) {
+  .v-ready [data-v-toggle] {display:block}
+  .v-ready [data-v-links] {width:100%; flex-direction:column; align-items:start}
+  .v-ready:not(.v-open) [data-v-links] {display:none}
+}
+[data-v-reveal] {transition:opacity .55s,translate .6s cubic-bezier(.15,.7,.25,1)}
+[data-v-reveal].v-waiting {opacity:0; translate:0 22px; transition:none}
+[data-v-reveal]:focus-within {opacity:1; translate:none}
+.v-reveal {font-size:clamp(28px,3vw,44px); font-weight:650; letter-spacing:-.06em; line-height:1.04}
+@media (prefers-reduced-motion: reduce) {
+  .v-btn,.v-btn span,[data-v-tilt],[data-v-reveal] {transition:none!important; transform:none!important; opacity:1!important; translate:none!important}
+}
+</style>
+<style>* {box-sizing:border-box}
+:root {--paper:#faf9f6; --rule:#deddd8; --hot:#f04821; --ink:#191a18; scroll-behavior:smooth}
+body {margin:0; color:var(--ink); background:var(--paper); font:16px/1.45 Arial,sans-serif}
+button,input {font:inherit; color:inherit}
+button,a {cursor:pointer; color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent}
+button {border:none; background:none; padding:0}
+button:hover,a:hover {text-decoration:underline; text-underline-offset:4px}
+:focus-visible {outline:3px solid #375bcc; outline-offset:3px}
+.wrap {width:min(1216px,88%); margin:auto}
+.row,header nav,.brand,.actions,.git,.controls,.filters>div,.search {display:flex; align-items:center}
+.row {justify-content:space-between}
+header {border-bottom:1px solid var(--rule)}
+header .row {height:80px; position:relative}
+.brand {font-size:25px; letter-spacing:-1.45px; font-weight:bold; gap:9px}
+.brand:hover,.v-btn:hover,.outline:hover,.git:hover {text-decoration:none}
+header nav {gap:36px; position:absolute; left:50%; transform:translateX(-50%); font-size:15px}
+.git,.outline {border:1px solid #cfceca; border-radius:40px; padding:9px 18px; font-size:14px; gap:14px; font-weight:500}
+.git span,.outline span {font:19px/1 Arial}
+.outline {display:inline-flex; align-items:center; min-height:49px; padding:12px 21px; font-weight:600}
+.git:hover,.outline:hover,.controls button:hover,.close:hover {background:#ecebe6}
+.hero {display:grid; grid-template-columns:1fr 1.08fr; align-items:center; min-height:clamp(405px,35vw,490px)}
+.intro {padding:56px 0; z-index:1}
+.micro,kbd,sup {font:12px/1.3 Consolas,monospace; letter-spacing:.055em}
+.micro i {display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--hot); margin-right:6px}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(80px,8.9vw,126px); letter-spacing:-.087em; line-height:1; margin:17px 0 19px -.048em}
+h1 span {color:var(--hot)}
+.intro p {font-size:clamp(17px,1.43vw,20px); line-height:1.45; color:#595a55; max-width:475px; letter-spacing:-.02em}
+.actions {flex-wrap:wrap; gap:12px; margin-top:29px}
+.art {position:relative; height:100%; min-width:0}
+canvas {position:absolute; left:-4%; width:108%; height:100%; top:0; touch-action:pan-y}
+.controls {position:absolute; right:0; bottom:26px; gap:6px}
+.controls button,.close {border:1px solid #d6d5d0; width:36px; height:36px; font-size:20px; border-radius:50%; background:var(--paper)}
+#pause {font:600 14px Arial}
+main>section+section,footer {border-top:1px solid var(--rule); padding:36px 0 62px}
+h2 {font-size:clamp(32px,3vw,44px); font-weight:550; letter-spacing:-.065em; line-height:1.18}
+sup {vertical-align:top; display:inline-block; margin:6px 0 0 3px; color:#66675f; font-size:13px}
+.search {gap:10px; border:1px solid #d8d8d2; border-radius:11px; height:43px; padding:0 12px; color:#666; font-size:14px}
+.search input {background:none; border:none; width:178px; color:#222; outline:none; padding:0}
+.search:focus-within {outline:2px solid #4964c6}
+kbd {border:1px solid var(--rule); padding:1px 5px; border-radius:4px}
+.filters {margin:24px 0}
+.filters>div {gap:7px}
+.filters button {font-size:14px; padding:7px 17px; border-radius:32px; border:1px solid #dbdbd5}
+.filters button:hover {background:#edede9; text-decoration:none}
+.filters [aria-pressed=true],.filters [aria-pressed=true]:hover {background:#1b1b19; border-color:#1b1b19; color:white}
+.grey {color:#70716b}
+.gallery {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px 20px}
+.preview {border-radius:18px; display:flex; align-items:center; justify-content:center; min-height:255px; height:100%; padding:28px; position:relative; overflow:hidden}
+.preview .v-btn span {font-size:1.3em}
+article {display:flex; flex-direction:column; min-width:0}
+article[hidden] {display:none}
+.caption {padding:14px 2px 0; gap:6px}
+.caption h3 {font-size:18px; letter-spacing:-.04em; font-weight:600}
+.code {font:13px/1.5 Consolas,monospace; color:#53554f; padding:5px 0 5px 8px; flex:none}
+.code:hover {color:#111}
+.fly {background:#dbd0ff}
+.fly .v-btn {padding:15px 26px; gap:23px}
+.pass {background:#222224; background-image:radial-gradient(#ffffff24 .75px,transparent 1px); background-size:13px 13px}
+.pass .v-pass {rotate:-8deg; width:min(92%,238px)}
+.tabs {background:#f8e6ab}
+.faq {background:#e2e4de}
+.reveal {background:#ff7145; color:#24150c}
+.replay {position:absolute; bottom:16px; right:17px; font-size:13px; padding:5px}
+.price {background:#ceddf6}
+.contact {background:#f6d2d2}
+.menu {background:#cee6d6}
+.preview:has(.v-form),.preview:has(.v-price),.preview:has(.v-faq) {padding:22px}
+.preview :is(.v-form,.v-price,.v-faq,[data-v-tabs]) {max-width:290px}
+.duo {grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:25px}
+.frame {position:relative; border-radius:16px; overflow:hidden; background:#eee; aspect-ratio:1.55}
+iframe {width:200%; height:200%; border:none; transform-origin:top left; transform:scale(.5); pointer-events:none}
+.frame button {position:absolute; inset:0; width:100%; height:100%}
+.frame:focus-within {outline:3px solid blue}
+.empty {padding:55px 0; text-align:center}
+.empty button,dialog a:not(.v-btn) {text-decoration:underline}
+footer.row {font-size:14px; color:#62645e; padding:28px 0 40px; gap:15px; flex-wrap:wrap}
+dialog {width:min(710px,94%); max-height:88dvh; padding:28px; border:1px solid #ddd; border-radius:22px; background:var(--paper); color:inherit}
+dialog::backdrop {background:#17171775; backdrop-filter:blur(4px)}
+dialog h2 {font-size:30px}
+dialog p {margin:17px 0; line-height:1.6}
+dialog pre {white-space:pre-wrap; overflow-wrap:anywhere; max-height:44vh; overflow:auto; background:#202121; color:#f8f6ea; padding:20px; border-radius:13px; font:14px/1.6 Consolas,monospace}
+dialog .actions {margin-top:20px}
+dialog:has(.live) {width:min(1120px,96%)}
+.live {width:100%; height:58dvh; transform:none; pointer-events:auto; margin-top:15px; border:1px solid var(--rule); border-radius:9px}
+#notice:not(:empty) {position:fixed; z-index:5; left:50%; bottom:22px; transform:translateX(-50%); background:#151613; color:white; padding:12px 18px; border-radius:30px; text-align:center; min-width:240px}
+@media(max-width:1000px){
+  .wrap {width:92%} .gallery:not(.duo){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero {grid-template-columns:1.2fr 1fr} .intro p {max-width:405px}
+  .actions {gap:9px} .intro :is(.v-btn,.outline){padding:12px 17px; gap:10px; font-size:14px}
+}
+@media(max-width:760px){
+  .wrap {width:90%} header .row {height:66px} .brand {font-size:22px} .brand svg {width:29px}
+  header nav {position:static; transform:none; margin-left:auto; margin-right:18px} header nav a {display:none}
+  .git {padding:8px 13px;gap:8px} .hero {display:block} .intro {padding:42px 0 0}
+  h1 {font-size:clamp(64px,17vw,95px); margin:14px 0}
+  .art {height:clamp(235px,64vw,340px)} .controls {bottom:15px;right:0}
+  .intro .actions {margin-top:22px} .heading {align-items:stretch; flex-direction:column; gap:17px}
+  .search input {flex:1;min-width:0} .filters {margin:16px 0 20px} .filters button {font-size:13px; padding:7px 12px}
+  #count,kbd {display:none} main>section+section {padding:26px 0 40px}
+  .gallery,.gallery:not(.duo) {grid-template-columns:1fr} dialog {padding:19px}
+  .preview {min-height:235px; padding:20px} .frame {aspect-ratio:1.25}
+}
+@media(max-width:390px){.intro :is(.v-btn,.outline){padding:10px 12px; gap:6px; font-size:13px} .filters button {padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){:root {scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+<a class="brand" href="#top" aria-label="Velora UI home"><svg width="35" height="31" viewBox="0 0 42 36" aria-hidden="true"><path fill="#fa4b21" d="M0 2h12l9 18L30 2h12L25 35h-8z"/><path fill="#fa4b21" d="M16 2h10l-5 10z"/></svg>Velora UI</a>
+<nav><a href="#components">Components</a><a href="#templates">Templates</a><button data-docs>Docs</button></nav>
+<a class="git" href="https://github.com/dimochkatopp-sys/velora-ui" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+</div></header>
+<main id="top" class="wrap">
+<section class="hero">
+<div class="intro">
+<div class="micro"><i></i> OPEN SOURCE &nbsp; / &nbsp; V0.1.0</div>
+<h1>Velora UI<span>.</span></h1>
+<p>Interactive components and motion effects for the web. Copy the code or download a working page.</p>
+<div class="actions"><a href="#components" class="v-btn">Explore components <span>↓</span></a><button class="outline" data-docs>Get started <span>↗</span></button></div>
+</div>
+<div class="art"><canvas aria-hidden="true"></canvas><div class="controls"><button id="pause" aria-label="Pause animation">Ⅱ</button><button id="next" aria-label="Next shape">↻</button></div></div>
+</section>
+<section id="components">
+<div class="row heading"><h2>Components <sup>08</sup></h2>
+<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input aria-label="Search components" type="search" placeholder="Search components"><kbd>/</kbd></label></div>
+<div class="row filters"><div role="group" aria-label="Filter by category"><button aria-pressed="true">All</button><button aria-pressed="false">Elements</button><button aria-pressed="false">Motion</button><button aria-pressed="false">Blocks</button></div><span class="micro grey" id="count" role="status"></span></div>
+<div class="gallery" id="cards"></div>
+<div class="empty" hidden>No matches. <button id="reset">Clear filters</button></div>
+</section>
+<section id="templates">
+<h2>Templates <sup>02</sup></h2>
+<div class="gallery duo" id="layouts"></div>
+</section>
+</main>
+<footer class="wrap row"><span>© 2026 Velora UI contributors</span><button data-license>MIT License</button><a href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="modal-title"><div class="row"><h2 id="modal-title"></h2><button class="close" aria-label="Close dialog">×</button></div>
+<div id="inside"></div><div class="actions" id="tools"></div></dialog>
+<div id="notice" role="status"></div>
+<script>/*! Velora UI 0.1.0 | MIT | Copyright 2026 VELORA UI contributors */
+(() => {
+  'use strict';
+  const initialized = new WeakSet();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let sequence = 0;
+  function uid() {
+    let id;
+    do { id = 'velora-' + ++sequence; } while (document.getElementById(id));
+    return id;
+  }
+  function tabs(root) {
+    const list = root.querySelector('[role=tablist]');
+    if (!list) return;
+    const items = [...list.querySelectorAll('button')];
+    const panels = [...root.querySelectorAll(':scope > [data-v-panel]')];
+    if (!items.length || panels.length !== items.length) return;
+    function select(index) {
+      items.forEach((item, i) => {
+        item.setAttribute('aria-selected', String(index === i));
+        item.tabIndex = index === i ? 0 : -1;
+        panels[i].hidden = index !== i;
+      });
+    }
+    items.forEach((item, i) => {
+      const panel = panels[i];
+      item.id ||= uid();
+      panel.id ||= uid();
+      panel.tabIndex = 0;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', item.id);
+      item.setAttribute('role', 'tab');
+      item.setAttribute('aria-controls', panel.id);
+      item.addEventListener('click', () => select(i));
+      item.addEventListener('keydown', event => {
+        const n = items.length;
+        const next = {ArrowRight: (i+1)%n, ArrowLeft: (i+n-1)%n, Home: 0, End: n-1}[event.key];
+        if (!Number.isInteger(next)) return;
+        event.preventDefault();
+        select(next);
+        items[next].focus();
+      });
+    });
+    select(Math.max(0, items.findIndex(item => item.getAttribute('aria-selected') === 'true')));
+  }
+
+  function tilt(node) {
+    const reset = () => {
+      node.style.removeProperty('--v-rx');
+      node.style.removeProperty('--v-ry');
+    };
+    node.addEventListener('pointermove', e => {
+      if (reduced.matches || e.pointerType === 'touch') return reset();
+      const box = node.getBoundingClientRect();
+      node.style.setProperty('--v-rx', (0.5-(e.clientY-box.top)/box.height)*17+'deg');
+      node.style.setProperty('--v-ry', ((e.clientX-box.left)/box.width-0.5)*22+'deg');
+    });
+    node.addEventListener('pointerleave', reset);
+    node.addEventListener('pointercancel', reset);
+  }
+
+  function menu(node) {
+    const toggle = node.querySelector('[data-v-toggle]');
+    const links = node.querySelector('[data-v-links]');
+    if (!toggle || !links) return;
+    links.id ||= uid();
+    toggle.setAttribute('aria-controls', links.id);
+    function set(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      node.classList.toggle('v-open', open);
+    }
+    set(false);
+    node.classList.add('v-ready');
+    toggle.onclick = () => set(!node.classList.contains('v-open'));
+    links.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    node.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && node.classList.contains('v-open')) {
+        set(false);
+        toggle.focus();
+      }
+    });
+    node.addEventListener('focusout', e => { if (!node.contains(e.relatedTarget)) set(false); });
+  }
+
+  const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.remove('v-waiting');
+      observer.unobserve(entry.target);
+    }
+  });
+  function reveal(node) {
+    if (!observer || reduced.matches) return;
+    node.classList.add('v-waiting');
+    observer.observe(node);
+  }
+  function init(root = document) {
+    for (const node of root.querySelectorAll('[data-v-tabs],[data-v-tilt],[data-v-menu],[data-v-reveal]')) {
+      if (initialized.has(node)) continue;
+      initialized.add(node);
+      if (node.hasAttribute('data-v-tabs')) tabs(node);
+      if (node.hasAttribute('data-v-tilt')) tilt(node);
+      if (node.hasAttribute('data-v-menu')) menu(node);
+      if (node.hasAttribute('data-v-reveal')) reveal(node);
+    }
+  }
+  window.Velora = { init, reveal };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init());
+  else init();
+})();
+</script>
+<script>const bundle = {"css":"/*! Velora UI 0.1.0 | MIT | Copyright 2026 VELORA UI contributors */\n:where(.v-btn,.v-pass,.v-faq,.v-form,.v-price,[data-v-tabs],[data-v-menu],.v-reveal) {\n  font: 500 15px/1.45 system-ui,sans-serif;\n  color:var(--v-ink,#191919);\n  box-sizing:border-box;\n}\n:where(.v-form,.v-faq,[data-v-tabs],[data-v-menu],.v-price) * {box-sizing:border-box}\n:where(.v-btn,.v-form input,.v-form textarea,.v-faq summary,[data-v-tabs] button,[data-v-menu] :is(button,a)):focus-visible {\n  outline:3px solid #2966fd; outline-offset:4px;\n}\n.v-btn {\n  display:inline-flex; align-items:center; justify-content:center; gap:1.6em;\n  background:var(--v-accent,#191919); color:var(--v-on-accent,white);\n  min-height:46px; padding:13px 23px; border:0; border-radius:50px;\n  cursor:pointer; font-weight:600; text-decoration:none; transition:transform .24s;\n}\n.v-btn span {font:normal 1.4em/1 Arial; transition:transform .25s}\n.v-btn:hover {transform:translateY(-3px)}\n.v-btn:hover span {transform:translate(3px,-3px)}\n.v-btn:active {transform:scale(.97)}\n[data-v-tilt] {\n  transition:transform .18s ease-out;\n  transform:perspective(750px) rotateX(var(--v-rx,0deg)) rotateY(var(--v-ry,0deg));\n}\n.v-pass {\n  position:relative; isolation:isolate; overflow:hidden; width:min(255px,100%); aspect-ratio:1.7;\n  padding:18px 20px; border:1px solid #ffffff50; border-radius:16px; color:white;\n  display:flex; flex-direction:column; justify-content:space-between;\n  background:radial-gradient(ellipse at 92% 10%,#9285ff,transparent 58%),linear-gradient(120deg,#15151a,#4c477a);\n  box-shadow:0 16px 30px #0005;\n}\n.v-pass::after {\n  content:\"\"; position:absolute; inset:-30% -36% -75% 23%; z-index:-1;\n  background:repeating-radial-gradient(ellipse at center,transparent 0 5px,#faf6ffac 6px,transparent 7px);\n  transform:rotate(-42deg) scaleX(.55);\n}\n.v-pass strong {font-size:23px; letter-spacing:-1px}\n.v-pass small {font:11px monospace;letter-spacing:1px}\n[data-v-tabs],.v-faq,.v-form,.v-price {\n  background:var(--v-surface,white); width:min(100%,360px); border-radius:var(--v-radius,18px);\n  padding:20px; box-shadow:0 4px 14px #0000000a;\n}\n[data-v-tabs] [role=tablist] {display:flex; padding:4px; background:#eeefed; border-radius:50px}\n[data-v-tabs] button,[data-v-toggle] {padding:9px 12px; font:inherit; border:0; border-radius:50px; color:inherit; background:none; cursor:pointer; flex:1}\n[data-v-tabs] button[aria-selected=true] {background:var(--v-accent,#191919);color:var(--v-on-accent,white)}\n[data-v-panel] {padding:18px 4px 0}\n[data-v-panel] strong,.v-price strong {display:block; font-size:30px; letter-spacing:-1.5px}\n.v-faq summary {cursor:pointer; padding:13px 0; list-style:none; display:flex; justify-content:space-between;gap:12px}\n.v-faq summary::-webkit-details-marker {display:none}\n.v-faq summary::after {content:\"+\"}\n.v-faq details[open] summary::after {content:\"−\"}\n.v-faq details+details {border-top:1px solid #8884}\n.v-faq p,.v-price p {margin:0 0 16px; font-size:14px; font-weight:400}\n.v-form label {display:block; margin-bottom:13px}\n.v-form :is(input,textarea) {width:100%; display:block; font:inherit; padding:10px; margin-top:5px; background:white; color:#191919; border:1px solid #999; border-radius:8px; resize:vertical}\n.v-form .v-btn,.v-price .v-btn {width:100%}\n[data-v-menu] {container-type:inline-size; width:100%; padding:16px; border-radius:var(--v-radius,16px); background:var(--v-surface,white)}\n.v-bar,[data-v-links] {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px}\n[data-v-menu] a {text-decoration:none; color:inherit}\n[data-v-menu] a:hover {text-decoration:underline}\n[data-v-toggle] {display:none; background:#eee; color:#181818; flex:none}\n@container (max-width: 430px) {\n  .v-ready [data-v-toggle] {display:block}\n  .v-ready [data-v-links] {width:100%; flex-direction:column; align-items:start}\n  .v-ready:not(.v-open) [data-v-links] {display:none}\n}\n[data-v-reveal] {transition:opacity .55s,translate .6s cubic-bezier(.15,.7,.25,1)}\n[data-v-reveal].v-waiting {opacity:0; translate:0 22px; transition:none}\n[data-v-reveal]:focus-within {opacity:1; translate:none}\n.v-reveal {font-size:clamp(28px,3vw,44px); font-weight:650; letter-spacing:-.06em; line-height:1.04}\n@media (prefers-reduced-motion: reduce) {\n  .v-btn,.v-btn span,[data-v-tilt],[data-v-reveal] {transition:none!important; transform:none!important; opacity:1!important; translate:none!important}\n}\n","js":"/*! Velora UI 0.1.0 | MIT | Copyright 2026 VELORA UI contributors */\n(() => {\n  'use strict';\n  const initialized = new WeakSet();\n  const reduced = matchMedia('(prefers-reduced-motion: reduce)');\n  let sequence = 0;\n  function uid() {\n    let id;\n    do { id = 'velora-' + ++sequence; } while (document.getElementById(id));\n    return id;\n  }\n  function tabs(root) {\n    const list = root.querySelector('[role=tablist]');\n    if (!list) return;\n    const items = [...list.querySelectorAll('button')];\n    const panels = [...root.querySelectorAll(':scope > [data-v-panel]')];\n    if (!items.length || panels.length !== items.length) return;\n    function select(index) {\n      items.forEach((item, i) => {\n        item.setAttribute('aria-selected', String(index === i));\n        item.tabIndex = index === i ? 0 : -1;\n        panels[i].hidden = index !== i;\n      });\n    }\n    items.forEach((item, i) => {\n      const panel = panels[i];\n      item.id ||= uid();\n      panel.id ||= uid();\n      panel.tabIndex = 0;\n      panel.setAttribute('role', 'tabpanel');\n      panel.setAttribute('aria-labelledby', item.id);\n      item.setAttribute('role', 'tab');\n      item.setAttribute('aria-controls', panel.id);\n      item.addEventListener('click', () => select(i));\n      item.addEventListener('keydown', event => {\n        const n = items.length;\n        const next = {ArrowRight: (i+1)%n, ArrowLeft: (i+n-1)%n, Home: 0, End: n-1}[event.key];\n        if (!Number.isInteger(next)) return;\n        event.preventDefault();\n        select(next);\n        items[next].focus();\n      });\n    });\n    select(Math.max(0, items.findIndex(item => item.getAttribute('aria-selected') === 'true')));\n  }\n\n  function tilt(node) {\n    const reset = () => {\n      node.style.removeProperty('--v-rx');\n      node.style.removeProperty('--v-ry');\n    };\n    node.addEventListener('pointermove', e => {\n      if (reduced.matches || e.pointerType === 'touch') return reset();\n      const box = node.getBoundingClientRect();\n      node.style.setProperty('--v-rx', (0.5-(e.clientY-box.top)/box.height)*17+'deg');\n      node.style.setProperty('--v-ry', ((e.clientX-box.left)/box.width-0.5)*22+'deg');\n    });\n    node.addEventListener('pointerleave', reset);\n    node.addEventListener('pointercancel', reset);\n  }\n\n  function menu(node) {\n    const toggle = node.querySelector('[data-v-toggle]');\n    const links = node.querySelector('[data-v-links]');\n    if (!toggle || !links) return;\n    links.id ||= uid();\n    toggle.setAttribute('aria-controls', links.id);\n    function set(open) {\n      toggle.setAttribute('aria-expanded', String(open));\n      node.classList.toggle('v-open', open);\n    }\n    set(false);\n    node.classList.add('v-ready');\n    toggle.onclick = () => set(!node.classList.contains('v-open'));\n    links.addEventListener('click', e => { if (e.target.closest('a')) set(false); });\n    node.addEventListener('keydown', e => {\n      if (e.key === 'Escape' && node.classList.contains('v-open')) {\n        set(false);\n        toggle.focus();\n      }\n    });\n    node.addEventListener('focusout', e => { if (!node.contains(e.relatedTarget)) set(false); });\n  }\n\n  const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {\n    for (const entry of entries) if (entry.isIntersecting) {\n      entry.target.classList.remove('v-waiting');\n      observer.unobserve(entry.target);\n    }\n  });\n  function reveal(node) {\n    if (!observer || reduced.matches) return;\n    node.classList.add('v-waiting');\n    observer.observe(node);\n  }\n  function init(root = document) {\n    for (const node of root.querySelectorAll('[data-v-tabs],[data-v-tilt],[data-v-menu],[data-v-reveal]')) {\n      if (initialized.has(node)) continue;\n      initialized.add(node);\n      if (node.hasAttribute('data-v-tabs')) tabs(node);\n      if (node.hasAttribute('data-v-tilt')) tilt(node);\n      if (node.hasAttribute('data-v-menu')) menu(node);\n      if (node.hasAttribute('data-v-reveal')) reveal(node);\n    }\n  }\n  window.Velora = { init, reveal };\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init());\n  else init();\n})();\n","license":"MIT License\n\nCopyright (c) 2026 VELORA UI contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n","forma":"\u003c!doctype html>\n\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>Forma — Design studio\u003c/title>\n\u003c!--style-->\n\u003cstyle>\nbody{margin:0 auto;padding:3% 6%;background:#c9c4fe;font:18px/1.5 Arial,sans-serif;color:#191926;--v-surface:transparent}\n[data-v-menu]{padding:0} .v-bar strong{font:bold 31px Arial;letter-spacing:-2px}\nsection{padding:60px 0;border-bottom:1px solid #1b173977}\nh1,h2,p{margin:0 0 25px}h1{font-size:clamp(64px,11vw,175px);line-height:.88;letter-spacing:-.085em}\nh2{font-size:38px;letter-spacing:-2px}p{max-width:400px}\n.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center}\n.art{width:100%;aspect-ratio:1;background:repeating-radial-gradient(ellipse at 63% 46%,#17152a 0 4%,transparent 4.2% 6%);border-radius:68% 32% 37% 63%/45% 45% 55% 55%;rotate:-18deg}\n.v-faq{width:100%;max-width:700px;padding:0;box-shadow:none;font-size:21px}\n@media(max-width:600px){.hero{grid-template-columns:1fr}.art{width:65%;margin:36px auto 0}section{padding:45px 0}}\n\u003c/style>\u003c/head>\n\u003cbody>\n\u003cnav data-v-menu aria-label=\"Studio\">\u003cdiv class=\"v-bar\">\u003cstrong>Forma®\u003c/strong>\u003cbutton data-v-toggle>Menu\u003c/button>\u003cdiv data-v-links>\u003ca href=\"#services\">Services\u003c/a>\u003ca href=\"#contact\">Contact ↗\u003c/a>\u003c/div>\u003c/div>\u003c/nav>\n\u003cmain>\u003csection class=\"hero\">\u003cdiv>\u003ch1>Shape\u003cbr>what’s\u003cbr>next.\u003c/h1>\u003cp>We design identities and websites for independent businesses.\u003c/p>\u003ca class=\"v-btn\" href=\"#contact\">Work with us \u003cspan>↗\u003c/span>\u003c/a>\u003c/div>\u003cdiv class=\"art\" data-v-tilt aria-hidden=\"true\">\u003c/div>\u003c/section>\n\u003csection id=\"services\" data-v-reveal>\u003ch2>Our services\u003c/h2>\u003cdiv class=\"v-faq\">\u003cdetails>\u003csummary>01 &nbsp; Brand identity\u003c/summary>\u003cp>A visual system with a logo, colors, typography and guidelines for everyday use.\u003c/p>\u003c/details>\u003cdetails>\u003csummary>02 &nbsp; Web design\u003c/summary>\u003cp>Page structure, prototypes and responsive websites tailored to your content.\u003c/p>\u003c/details>\u003c/div>\u003c/section>\n\u003csection id=\"contact\">\u003ch2>Tell us about your project.\u003c/h2>\u003ca class=\"v-btn\" href=\"mailto:studio@example.com\">studio@example.com \u003cspan>↗\u003c/span>\u003c/a>\u003c/section>\u003c/main>\n\u003c!--script-->\u003c/body>\u003c/html>\n","lino":"\u003c!doctype html>\n\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>Lino — Coffee bar\u003c/title>\n\u003c!--style-->\n\u003cstyle>\nbody{margin:0;background:#f9ecd4;color:#4e2319;font:18px/1.5 Arial,sans-serif;--v-accent:#4e2319;--v-surface:#fff8e9;--v-ink:#4e2319}\n[data-v-menu]{background:transparent;padding:16px 6%}.v-bar strong{font:bold italic 38px Georgia;letter-spacing:-3px}\nsection{padding:54px 7%}h1,h2{font:normal clamp(52px,8.5vw,150px)/.95 Georgia;letter-spacing:-.075em;margin:0}\n.hero{background:#fbae56;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:6%}\nsvg{width:100%;color:#512215;rotate:-9deg}h2{font-size:54px;margin-bottom:24px}\n[data-v-tabs]{width:min(700px,100%);margin-top:24px}p{max-width:380px;margin:18px 0 28px}\ndl{display:grid;grid-template-columns:1fr auto;gap:18px;margin:10px 0}dd{font-weight:bold}\n#visit{background:#4e2319;color:#f9ecd4}#visit a{color:inherit}\n@media(max-width:560px){.hero{display:block}svg{display:block;width:70%;margin:30px auto 0}}\n\u003c/style>\u003c/head>\n\u003cbody>\n\u003cnav data-v-menu aria-label=\"Cafe\">\u003cdiv class=\"v-bar\">\u003cstrong>Lino.\u003c/strong>\u003cbutton data-v-toggle>Menu\u003c/button>\u003cdiv data-v-links>\u003ca href=\"#menu\">Our menu\u003c/a>\u003ca href=\"#visit\">Visit us ↗\u003c/a>\u003c/div>\u003c/div>\u003c/nav>\n\u003cmain>\u003csection class=\"hero\">\u003cdiv>\u003ch1>Slow coffee.\u003cbr>\u003ci>Warm buns.\u003c/i>\u003c/h1>\u003cp>Small batch roasts and pastries made fresh each morning in Tychy.\u003c/p>\u003ca class=\"v-btn\" href=\"#menu\">See menu \u003cspan>↓\u003c/span>\u003c/a>\u003c/div>\n\u003csvg viewBox=\"0 0 400 400\" aria-hidden=\"true\">\u003ccircle cx=\"200\" cy=\"200\" r=\"196\" fill=\"#ffdfaa\"/>\u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"12\" stroke-linecap=\"round\">\u003cpath d=\"M265 170C370 121 357 270 273 252M85 310H311\"/>\u003cpath d=\"M139 119q-25-24-1-56m45 55q-25-24-1-56m45 55q-25-24-1-56\"/>\u003c/g>\u003cpath fill=\"currentColor\" d=\"M71 145H292Q296 299 181 298T71 145\"/>\u003cpath stroke=\"#ffdfaa\" fill=\"none\" stroke-width=\"9\" stroke-linecap=\"round\" d=\"M111 179q0 52 41 74\"/>\u003c/svg>\u003c/section>\n\u003csection id=\"menu\">\u003ch2>Our menu\u003c/h2>\u003cdiv data-v-tabs>\u003cdiv role=\"tablist\" aria-label=\"Menu category\">\u003cbutton>Coffee\u003c/button>\u003cbutton>Bakery\u003c/button>\u003c/div>\n\u003cdiv data-v-panel>\u003cdl>\u003cdt>Espresso\u003c/dt>\u003cdd>9 zł\u003c/dd>\u003cdt>Flat white\u003c/dt>\u003cdd>16 zł\u003c/dd>\u003cdt>Batch brew\u003c/dt>\u003cdd>14 zł\u003c/dd>\u003c/dl>\u003c/div>\n\u003cdiv data-v-panel>\u003cdl>\u003cdt>Cardamom bun\u003c/dt>\u003cdd>14 zł\u003c/dd>\u003cdt>Almond croissant\u003c/dt>\u003cdd>17 zł\u003c/dd>\u003c/dl>\u003c/div>\u003c/div>\u003c/section>\n\u003csection id=\"visit\">\u003ch2>Come by.\u003c/h2>\u003cp>Tychy, Poland\u003cbr>Tuesday – Sunday · 8 am – 5 pm\u003c/p>\u003ca href=\"mailto:lino@example.com\">lino@example.com ↗\u003c/a>\u003c/section>\u003c/main>\n\u003c!--script-->\u003c/body>\u003c/html>\n"};</script>
+<script>// Draw projected cross sections along a trefoil, a wave and a twisted ring.
+(() => {
+  const canvas = document.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const {sin,cos,PI} = Math;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const pause = document.querySelector('#pause');
+  let phase = .3, shape = 0, running = !reduced.matches, visible = true;
+  let frame, last = 0, dx = 0, dy = 0;
+  function point(t) {
+    const a = phase + dx, b = .3 * sin(a) + dy;
+    let x,y,z;
+    if (shape === 0) {
+      x = 1.12*(sin(t)+2*sin(2*t));
+      y = .84*(cos(t)-2*cos(2*t));
+      z = -1.32*sin(3*t);
+    } else {
+      const r = 2.45 + .48*cos((shape+1)*t + a);
+      x = 1.26*r*cos(t);
+      y = .77*r*sin(t);
+      z = 1.52*cos(2*t+a);
+    }
+    const u = x*cos(b)-z*sin(b), v = x*sin(b)+z*cos(b);
+    const w = .36*sin(a+.24);
+    return [u,y*cos(w)-v*sin(w),v*cos(w)+y*sin(w)];
+  }
+  function draw() {
+    const W = canvas.width, H = canvas.height;
+    if (!W || !H) return;
+    ctx.clearRect(0,0,W,H);
+    const rings = [];
+    let left=Infinity, right=-Infinity, top=Infinity, bottom=-Infinity;
+    for (let i=0; i<310; i++) {
+      const t = 2*PI*i/310;
+      const [x,y,z] = point(t), [u,v,w] = point(t+.001);
+      const angle = Math.atan2(v-y,u-x);
+      const radius = .75+.13*cos(3*t+phase*2);
+      const minor = Math.max(.016,radius*Math.abs(w-z)/Math.hypot(u-x,v-y,w-z));
+      const ex = Math.hypot(radius*sin(angle),minor*cos(angle));
+      const ey = Math.hypot(radius*cos(angle),minor*sin(angle));
+      left=Math.min(left,x-ex); right=Math.max(right,x+ex);
+      top=Math.min(top,y-ey); bottom=Math.max(bottom,y+ey);
+      rings.push({x,y,z,angle,radius,minor,t});
+    }
+    const k = Math.min(.95*W/(right-left),.86*H/(bottom-top));
+    ctx.save();
+    ctx.translate(W/2-k*(left+right)/2,H/2-k*(top+bottom)/2);
+    ctx.scale(k,k);
+    for(const {x,y,z,angle,radius,minor,t} of rings.sort((a,b)=>a.z-b.z)) {
+      ctx.beginPath();
+      ctx.ellipse(x,y,minor,radius,angle,0,2*PI);
+      const shade = Math.round(47 + 7*z + 4*Math.sin(5*t-phase));
+      ctx.fillStyle = 'hsla(12,99%,'+shade+'%,.052)';
+      ctx.fill();
+      ctx.lineWidth = .017;
+      ctx.strokeStyle = 'hsla('+(10+3*z)+',98%,'+shade+'%,.89)';
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function loop(now) {
+    if (now-last>39) {
+      phase += Math.min(now-last,80)*.00032;
+      last=now;
+      draw();
+    }
+    frame = requestAnimationFrame(loop);
+  }
+  function update() {
+    cancelAnimationFrame(frame);
+    pause.textContent = running ? 'Ⅱ' : '▶';
+    pause.setAttribute('aria-label',(running?'Pause':'Play')+' animation');
+    draw();
+    if (running && visible && !document.hidden) frame=requestAnimationFrame(loop);
+  }
+  pause.onclick = () => { running=!running; update(); };
+  document.querySelector('#next').onclick = () => { shape=(shape+1)%3; draw(); };
+  canvas.onpointermove = event => {
+    if (!running || event.pointerType==='touch') return;
+    dx=(event.offsetX/canvas.clientWidth-.5)*.8;
+    dy=(event.offsetY/canvas.clientHeight-.5)*.35;
+  };
+  new ResizeObserver(() => {
+    const ratio = Math.min(devicePixelRatio,2);
+    canvas.width=canvas.clientWidth*ratio;
+    canvas.height=canvas.clientHeight*ratio;
+    draw();
+  }).observe(canvas);
+  new IntersectionObserver(([entry]) => {visible=entry.isIntersecting;update();}).observe(canvas);
+  reduced.onchange = () => {running=!reduced.matches;update();};
+  document.addEventListener('visibilitychange',update);
+  update();
+})();
+</script>
+<script>const examples = [
+  ['Arrow button','Elements','fly','Hover or focus the link. Change the destination to your contact page.',
+   '<a class="v-btn" href="#contact">Start a project <span aria-hidden="true">↗</span></a>'],
+  ['Tilt card','Motion','pass','Move a pointer across the pass. On touch screens the card remains still.',
+   '<div class="v-pass" data-v-tilt>\n  <strong>Velora®</strong>\n  <small>MEMBER &nbsp; / &nbsp; 0028</small>\n</div>'],
+  ['Segmented tabs','Elements','tabs','Click a plan or use the arrow, Home and End keys. Keep the buttons and panels in the same order.',
+   `<div data-v-tabs>
+  <div role="tablist" aria-label="Billing period">
+    <button type="button">Monthly</button>
+    <button type="button">Yearly</button>
+  </div>
+  <div data-v-panel><strong>$24</strong> per month</div>
+  <div data-v-panel><strong>$216</strong> per year · Save 25%</div>
+</div>`],
+  ['FAQ accordion','Blocks','faq','Native details elements keep working without JavaScript.',
+   `<div class="v-faq">
+  <details><summary>Can I use it for clients?</summary><p>Yes. Keep the copyright and MIT license notice with the code.</p></details>
+  <details><summary>Do I need a framework?</summary><p>No. Use the HTML directly.</p></details>
+</div>`],
+  ['Scroll reveal','Motion','reveal','Content slides into place once it enters the viewport. Reduced motion keeps the text visible.',
+   '<div class="v-reveal" data-v-reveal>Made to<br>move.</div>'],
+  ['Responsive menu','Blocks','menu','The menu follows its container width. Press Escape to close the compact version. Replace the sample anchors.',
+   `<nav data-v-menu aria-label="Site">
+  <div class="v-bar">
+    <strong>Forma</strong>
+    <button type="button" data-v-toggle>Menu</button>
+    <div data-v-links><a href="#work">Work</a><a href="#contact">Contact</a></div>
+  </div>
+</nav>`],
+  ['Contact form','Blocks','contact','The preview validates locally. Replace the submit handler with your form endpoint before launch.',
+   `<form class="v-form" onsubmit="event.preventDefault();this.querySelector('output').textContent='Demo only. Nothing was sent.'">
+  <label>Email<input name="email" type="email" autocomplete="email" required></label>
+  <label>Message<textarea rows="2" name="message" required></textarea></label>
+  <button class="v-btn">Send message <span aria-hidden="true">↗</span></button>
+  <output></output>
+</form>`],
+  ['Pricing card','Blocks','price','Replace the example offer and point the link to your booking flow.',
+   `<article class="v-price">
+  <p>Studio session</p>
+  <strong>€180</strong>
+  <p>90 minutes · 12 edited photos</p>
+  <a class="v-btn" href="#booking">Book a session <span aria-hidden="true">↗</span></a>
+</article>`]
+];
+const $ = selector => document.querySelector(selector);
+const dialog = $('dialog'), inside = $('#inside'), tools = $('#tools');
+const head = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">';
+const style = '<style>/*\n'+bundle.license+'*/\n'+bundle.css+'</style>';
+const script = '<script>'+bundle.js+'<\/script>';
+function standalone(item) {
+  return head+'<title>'+item[0]+'</title>'+style+'<style>body{display:grid;place-items:center;min-height:100svh;margin:0;padding:16px;box-sizing:border-box;background:#f4f3ef}</style></head>\n<body>\n'+item[4]+'\n'+script+'\n</body></html>';
+}
+function action(label,fn,cls='outline') {
+  const button = document.createElement('button');
+  button.textContent = label;
+  button.className = cls;
+  button.onclick = fn;
+  return button;
+}
+function download(name,content) {
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([content],{type:'application/octet-stream'}));
+  link.download=name;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+}
+function modal(title,description,code) {
+  $('#modal-title').textContent=title;
+  tools.replaceChildren();
+  inside.replaceChildren();
+  if(description) {
+    const p=document.createElement('p');
+    p.textContent=description;
+    inside.append(p);
+  }
+  if(code) {
+    const pre=document.createElement('pre');
+    pre.tabIndex=0;
+    pre.textContent=code;
+    inside.append(pre);
+    const copy=action('Copy code',async()=>{
+      try {
+        await navigator.clipboard.writeText(code);
+        copy.textContent='Copied ✓';
+      } catch {
+        const range=document.createRange();
+        range.selectNodeContents(pre);
+        getSelection().removeAllRanges();
+        getSelection().addRange(range);
+        copy.textContent='Selected · Ctrl/Cmd+C';
+      }
+    },'v-btn');
+    tools.append(copy);
+  }
+  dialog.showModal();
+  dialog.scrollTop=0;
+}
+$('.close').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog && !dialog.matches(':hover')) dialog.close();};
+function docs() {
+  modal('Get started','Save the CSS, JavaScript and license next to your HTML file. Paste this example into the page, then replace the link with any snippet from the catalog.',
+    '<link rel="stylesheet" href="velora.css">\n<script src="velora.js" defer><\/script>\n\n'+examples[0][4]);
+  for (const [label,name,content] of [['CSS','velora.css',bundle.css],['JS','velora.js',bundle.js],['License','LICENSE.txt',bundle.license]]) {
+    tools.append(action('Save '+label,()=>download(name,content)));
+  }
+  const note=document.createElement('p');
+  note.textContent='To skip setup, choose Code on a component and download its HTML page. Set --v-accent and --v-on-accent in your CSS to adjust button colors.';
+  inside.append(note);
+}
+document.querySelectorAll('[data-docs]').forEach(b=>b.onclick=docs);
+$('[data-license]').onclick=()=>modal('MIT License','',bundle.license);
+function caption(name,label,fn) {
+  const row=document.createElement('div');
+  row.className='row caption';
+  const h=document.createElement('h3');
+  h.textContent=name;
+  const b=action(label,fn,'code');
+  b.setAttribute('aria-label',name+' '+label);
+  row.append(h,b);
+  return row;
+}
+let timer;
+function notify(msg) {
+  $('#notice').textContent=msg;
+  clearTimeout(timer);
+  timer=setTimeout(()=>$('#notice').textContent='',2700);
+}
+for (const item of examples) {
+  const [name,category,key,tip,markup]=item;
+  const card=document.createElement('article');
+  const box=document.createElement('div');
+  box.className='preview '+key;
+  box.innerHTML=markup;
+  box.querySelectorAll('a').forEach(a=>a.onclick=e=>{
+    e.preventDefault();
+    notify('Demo link · '+a.getAttribute('href'));
+  });
+  if(key==='reveal') box.append(action('↻ Replay',()=>Velora.reveal(box.firstElementChild),'replay'));
+  card.dataset.category=category;
+  card.append(box,caption(name,'</> Code',()=>{
+    modal(name,tip+' Snippets use velora.css and velora.js.',markup);
+    tools.append(action('Download HTML',()=>download(key+'.html',standalone(item))),action('Setup',docs));
+  }));
+  $('#cards').append(card);
+}
+Velora.init();
+const search=$('.search input'), filters=[...document.querySelectorAll('.filters button')];
+function filter() {
+  const category=filters.find(b=>b.getAttribute('aria-pressed')==='true').textContent;
+  let count=0;
+  for (const card of $('#cards').children) {
+    const text=card.querySelector('h3').textContent+' '+card.dataset.category;
+    card.hidden=(category!=='All' && category!==card.dataset.category) || !text.toLowerCase().includes(search.value.trim().toLowerCase());
+    if(!card.hidden) count++;
+  }
+  $('#count').textContent=count+' / '+examples.length+' SHOWN';
+  $('.empty').hidden=count>0;
+}
+filters.forEach(b=>b.onclick=()=>{
+  filters.forEach(other=>other.setAttribute('aria-pressed',String(b===other)));
+  filter();
+});
+search.oninput=filter;
+$('#reset').onclick=()=>{search.value='';filters[0].click();search.focus();};
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!dialog.open&&!e.target.matches('input,textarea')&&!e.ctrlKey&&!e.metaKey&&!e.altKey) {
+    e.preventDefault();
+    search.focus();
+  }
+});
+filter();
+for(const [key,name] of [['forma','Forma · Design studio'],['lino','Lino · Coffee bar']]) {
+  const content=bundle[key].replace('<!--style-->',style).replace('<!--script-->',script);
+  function frame(live) {
+    const el=document.createElement('iframe');
+    el.title=name;
+    el.setAttribute('sandbox','allow-scripts');
+    el.srcdoc=content;
+    if(live) el.className='live';
+    else {el.tabIndex=-1;el.setAttribute('aria-hidden','true');el.inert=true;}
+    return el;
+  }
+  function preview() {
+    modal(name,'Sample content. Replace the contact details before publishing.');
+    inside.append(frame(true));
+    tools.append(action('Download HTML',()=>download(key+'.html',content),'v-btn'));
+  }
+  const card=document.createElement('article');
+  const box=document.createElement('div');
+  box.className='frame';
+  const open=action('',preview,'');
+  open.setAttribute('aria-label','Open '+name);
+  box.append(frame(false),open);
+  card.append(box,caption(name,'Preview ↗',preview));
+  $('#layouts').append(card);
+}
+</script>
+</body></html>

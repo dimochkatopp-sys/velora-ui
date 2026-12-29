@@ -1,0 +1,105 @@
+* {box-sizing:border-box}
+:root {--paper:#faf9f6; --rule:#deddd8; --hot:#f04821; --ink:#191a18; scroll-behavior:smooth}
+body {margin:0; color:var(--ink); background:var(--paper); font:16px/1.45 Arial,sans-serif}
+button,input {font:inherit; color:inherit}
+button,a {cursor:pointer; color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent}
+button {border:none; background:none; padding:0}
+button:hover,a:hover {text-decoration:underline; text-underline-offset:4px}
+:focus-visible {outline:3px solid #375bcc; outline-offset:3px}
+.wrap {width:min(1216px,88%); margin:auto}
+.row,header nav,.brand,.actions,.git,.controls,.filters>div,.search {display:flex; align-items:center}
+.row {justify-content:space-between}
+header {border-bottom:1px solid var(--rule)}
+header .row {height:80px; position:relative}
+.brand {font-size:25px; letter-spacing:-1.45px; font-weight:bold; gap:9px}
+.brand:hover,.v-btn:hover,.outline:hover,.git:hover {text-decoration:none}
+header nav {gap:36px; position:absolute; left:50%; transform:translateX(-50%); font-size:15px}
+.git,.outline {border:1px solid #cfceca; border-radius:40px; padding:9px 18px; font-size:14px; gap:14px; font-weight:500}
+.git span,.outline span {font:19px/1 Arial}
+.outline {display:inline-flex; align-items:center; min-height:49px; padding:12px 21px; font-weight:600}
+.git:hover,.outline:hover,.controls button:hover,.close:hover {background:#ecebe6}
+.hero {display:grid; grid-template-columns:1fr 1.08fr; align-items:center; min-height:clamp(405px,35vw,490px)}
+.intro {padding:56px 0; z-index:1}
+.micro,kbd,sup {font:12px/1.3 Consolas,monospace; letter-spacing:.055em}
+.micro i {display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--hot); margin-right:6px}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(80px,8.9vw,126px); letter-spacing:-.087em; line-height:1; margin:17px 0 19px -.048em}
+h1 span {color:var(--hot)}
+.intro p {font-size:clamp(17px,1.43vw,20px); line-height:1.45; color:#595a55; max-width:475px; letter-spacing:-.02em}
+.actions {flex-wrap:wrap; gap:12px; margin-top:29px}
+.art {position:relative; height:100%; min-width:0}
+canvas {position:absolute; left:-4%; width:108%; height:100%; top:0; touch-action:pan-y}
+.controls {position:absolute; right:0; bottom:26px; gap:6px}
+.controls button,.close {border:1px solid #d6d5d0; width:36px; height:36px; font-size:20px; border-radius:50%; background:var(--paper)}
+#pause {font:600 14px Arial}
+main>section+section,footer {border-top:1px solid var(--rule); padding:36px 0 62px}
+h2 {font-size:clamp(32px,3vw,44px); font-weight:550; letter-spacing:-.065em; line-height:1.18}
+sup {vertical-align:top; display:inline-block; margin:6px 0 0 3px; color:#66675f; font-size:13px}
+.search {gap:10px; border:1px solid #d8d8d2; border-radius:11px; height:43px; padding:0 12px; color:#666; font-size:14px}
+.search input {background:none; border:none; width:178px; color:#222; outline:none; padding:0}
+.search:focus-within {outline:2px solid #4964c6}
+kbd {border:1px solid var(--rule); padding:1px 5px; border-radius:4px}
+.filters {margin:24px 0}
+.filters>div {gap:7px}
+.filters button {font-size:14px; padding:7px 17px; border-radius:32px; border:1px solid #dbdbd5}
+.filters button:hover {background:#edede9; text-decoration:none}
+.filters [aria-pressed=true],.filters [aria-pressed=true]:hover {background:#1b1b19; border-color:#1b1b19; color:white}
+.grey {color:#70716b}
+.gallery {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px 20px}
+.preview {border-radius:18px; display:flex; align-items:center; justify-content:center; min-height:255px; height:100%; padding:28px; position:relative; overflow:hidden}
+.preview .v-btn span {font-size:1.3em}
+article {display:flex; flex-direction:column; min-width:0}
+article[hidden] {display:none}
+.caption {padding:14px 2px 0; gap:6px}
+.caption h3 {font-size:18px; letter-spacing:-.04em; font-weight:600}
+.code {font:13px/1.5 Consolas,monospace; color:#53554f; padding:5px 0 5px 8px; flex:none}
+.code:hover {color:#111}
+.fly {background:#dbd0ff}
+.fly .v-btn {padding:15px 26px; gap:23px}
+.pass {background:#222224; background-image:radial-gradient(#ffffff24 .75px,transparent 1px); background-size:13px 13px}
+.pass .v-pass {rotate:-8deg; width:min(92%,238px)}
+.tabs {background:#f8e6ab}
+.faq {background:#e2e4de}
+.reveal {background:#ff7145; color:#24150c}
+.replay {position:absolute; bottom:16px; right:17px; font-size:13px; padding:5px}
+.price {background:#ceddf6}
+.contact {background:#f6d2d2}
+.menu {background:#cee6d6}
+.preview:has(.v-form),.preview:has(.v-price),.preview:has(.v-faq) {padding:22px}
+.preview :is(.v-form,.v-price,.v-faq,[data-v-tabs]) {max-width:290px}
+.duo {grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:25px}
+.frame {position:relative; border-radius:16px; overflow:hidden; background:#eee; aspect-ratio:1.55}
+iframe {width:200%; height:200%; border:none; transform-origin:top left; transform:scale(.5); pointer-events:none}
+.frame button {position:absolute; inset:0; width:100%; height:100%}
+.frame:focus-within {outline:3px solid blue}
+.empty {padding:55px 0; text-align:center}
+.empty button,dialog a:not(.v-btn) {text-decoration:underline}
+footer.row {font-size:14px; color:#62645e; padding:28px 0 40px; gap:15px; flex-wrap:wrap}
+dialog {width:min(710px,94%); max-height:88dvh; padding:28px; border:1px solid #ddd; border-radius:22px; background:var(--paper); color:inherit}
+dialog::backdrop {background:#17171775; backdrop-filter:blur(4px)}
+dialog h2 {font-size:30px}
+dialog p {margin:17px 0; line-height:1.6}
+dialog pre {white-space:pre-wrap; overflow-wrap:anywhere; max-height:44vh; overflow:auto; background:#202121; color:#f8f6ea; padding:20px; border-radius:13px; font:14px/1.6 Consolas,monospace}
+dialog .actions {margin-top:20px}
+dialog:has(.live) {width:min(1120px,96%)}
+.live {width:100%; height:58dvh; transform:none; pointer-events:auto; margin-top:15px; border:1px solid var(--rule); border-radius:9px}
+#notice:not(:empty) {position:fixed; z-index:5; left:50%; bottom:22px; transform:translateX(-50%); background:#151613; color:white; padding:12px 18px; border-radius:30px; text-align:center; min-width:240px}
+@media(max-width:1000px){
+  .wrap {width:92%} .gallery:not(.duo){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero {grid-template-columns:1.2fr 1fr} .intro p {max-width:405px}
+  .actions {gap:9px} .intro :is(.v-btn,.outline){padding:12px 17px; gap:10px; font-size:14px}
+}
+@media(max-width:760px){
+  .wrap {width:90%} header .row {height:66px} .brand {font-size:22px} .brand svg {width:29px}
+  header nav {position:static; transform:none; margin-left:auto; margin-right:18px} header nav a {display:none}
+  .git {padding:8px 13px;gap:8px} .hero {display:block} .intro {padding:42px 0 0}
+  h1 {font-size:clamp(64px,17vw,95px); margin:14px 0}
+  .art {height:clamp(235px,64vw,340px)} .controls {bottom:15px;right:0}
+  .intro .actions {margin-top:22px} .heading {align-items:stretch; flex-direction:column; gap:17px}
+  .search input {flex:1;min-width:0} .filters {margin:16px 0 20px} .filters button {font-size:13px; padding:7px 12px}
+  #count,kbd {display:none} main>section+section {padding:26px 0 40px}
+  .gallery,.gallery:not(.duo) {grid-template-columns:1fr} dialog {padding:19px}
+  .preview {min-height:235px; padding:20px} .frame {aspect-ratio:1.25}
+}
+@media(max-width:390px){.intro :is(.v-btn,.outline){padding:10px 12px; gap:6px; font-size:13px} .filters button {padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){:root {scroll-behavior:auto}}
